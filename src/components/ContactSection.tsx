@@ -1,18 +1,15 @@
 import {
-  Instagram,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
   Send,
 } from "lucide-react";
 import { cn } from "../lib/utils";
 import { useToast } from "../hooks/use-toast";
 import { useState } from "react";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 export default function ContactSection () {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const revealRef = useScrollReveal();
 
   const handleSubmit = (e: { preventDefault: () => void; }) => {
     e.preventDefault();
@@ -27,93 +24,78 @@ export default function ContactSection () {
       setIsSubmitting(false);
     }, 1500);
   };
+  
   return (
-    <section id="contact" className="py-24 px-4 relative bg-secondary/30">
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-          Get In <span className="text-primary"> Touch</span>
-        </h2>
+    <section id="contact" className="py-24 px-4 border-t border-border bg-background" ref={revealRef as React.RefObject<HTMLElement>}>
+      <div className="container mx-auto max-w-6xl">
+        <div className="mb-16 text-center reveal-init delay-100">
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight uppercase">
+            Get In Touch
+          </h2>
+          <div className="w-16 h-1 bg-foreground mx-auto mt-4"></div>
+          <p className="mt-6 text-muted-foreground max-w-2xl mx-auto">
+            Have a project in mind or want to collaborate? Feel free to reach out.
+            I'm always open to discussing new opportunities.
+          </p>
+        </div>
 
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Have a project in mind or want to collaborate? Feel free to reach out.
-          I'm always open to discussing new opportunities.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div className="space-y-8">
-            <h3 className="text-2xl font-semibold mb-6">
-              {" "}
-              Contact Information
-            </h3>
-
-            <div className="space-y-6 justify-center">
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <Mail className="h-6 w-6 text-primary" />{" "}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 reveal-init delay-200">
+          <div className="space-y-12">
+            <div>
+              <h3 className="text-2xl font-bold mb-6 uppercase tracking-tight">Contact Information</h3>
+              
+              <div className="space-y-8">
+                <div className="flex items-start space-x-6">
+                  <div className="pt-1">
+                    <span className="text-sm font-bold tracking-widest text-muted-foreground uppercase">Email</span>
+                  </div>
+                  <div>
+                    <a
+                      href="mailto:dineth75nimsara75@gmail.com"
+                      className="text-lg font-medium text-foreground hover:text-muted-foreground transition-colors border-b border-transparent hover:border-foreground pb-1"
+                    >
+                      dineth75nimsara75@gmail.com
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-medium"> Email</h4>
-                  <a
-                    href="mailto:dineth75nimsara75@gmail.com"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    dineth75nimsara75@gmail.com
-                  </a>
+                
+                <div className="flex items-start space-x-6">
+                  <div className="pt-1">
+                    <span className="text-sm font-bold tracking-widest text-muted-foreground uppercase">Phone</span>
+                  </div>
+                  <div>
+                    <a
+                      href="tel:+94741214833"
+                      className="text-lg font-medium text-foreground hover:text-muted-foreground transition-colors border-b border-transparent hover:border-foreground pb-1"
+                    >
+                      +94741214833
+                    </a>
+                  </div>
                 </div>
-              </div>
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <Phone className="h-6 w-6 text-primary" />{" "}
+                
+                <div className="flex items-start space-x-6">
+                  <div className="pt-1">
+                    <span className="text-sm font-bold tracking-widest text-muted-foreground uppercase">Location</span>
+                  </div>
+                  <div>
+                    <span className="text-lg font-medium text-foreground">
+                      Galle, Sri Lanka
+                    </span>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-medium"> Phone</h4>
-                  <a
-                    href="tel:+94741214833"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    +94741214833
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <MapPin className="h-6 w-6 text-primary" />{" "}
-                </div>
-                <div>
-                  <h4 className="font-medium"> Location</h4>
-                  <a className="text-muted-foreground hover:text-primary transition-colors">
-                    Galle, Sri Lanka
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-8">
-              <h4 className="font-medium mb-4"> Connect With Me</h4>
-              <div className="flex space-x-4 justify-center">
-                <a href="https://www.linkedin.com/in/dineth-nimsara/" target="_blank">
-                  <Linkedin />
-                </a>
-                <a href="#" target="_blank">
-                  <Instagram />
-                </a>
               </div>
             </div>
           </div>
 
-          <div
-            className="bg-card p-8 rounded-lg shadow-xs"
-            onSubmit={handleSubmit}
-          >
-            <h3 className="text-2xl font-semibold mb-6"> Send a Message</h3>
+          <div>
+            <h3 className="text-2xl font-bold mb-6 uppercase tracking-tight">Send a Message</h3>
 
-            <form className="space-y-6">
+            <form className="space-y-8" onSubmit={handleSubmit}>
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-sm font-medium mb-2"
+                  className="block text-sm font-bold tracking-widest text-muted-foreground uppercase mb-2"
                 >
-                  {" "}
                   Your Name
                 </label>
                 <input
@@ -121,17 +103,16 @@ export default function ContactSection () {
                   id="name"
                   name="name"
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary"
-                  placeholder="Dineth Nimsara..."
+                  className="w-full py-3 bg-transparent border-b border-border focus:border-foreground outline-none transition-colors text-foreground"
+                  placeholder="Dineth Nimsara"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium mb-2"
+                  className="block text-sm font-bold tracking-widest text-muted-foreground uppercase mb-2"
                 >
-                  {" "}
                   Your Email
                 </label>
                 <input
@@ -139,7 +120,7 @@ export default function ContactSection () {
                   id="email"
                   name="email"
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary"
+                  className="w-full py-3 bg-transparent border-b border-border focus:border-foreground outline-none transition-colors text-foreground"
                   placeholder="john@gmail.com"
                 />
               </div>
@@ -147,16 +128,16 @@ export default function ContactSection () {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-sm font-medium mb-2"
+                  className="block text-sm font-bold tracking-widest text-muted-foreground uppercase mb-2"
                 >
-                  {" "}
                   Your Message
                 </label>
                 <textarea
                   id="message"
                   name="message"
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary resize-none"
+                  rows={4}
+                  className="w-full py-3 bg-transparent border-b border-border focus:border-foreground outline-none transition-colors text-foreground resize-none"
                   placeholder="Hello, I'd like to talk about..."
                 />
               </div>
@@ -165,7 +146,7 @@ export default function ContactSection () {
                 type="submit"
                 disabled={isSubmitting}
                 className={cn(
-                  "cosmic-button w-full flex items-center justify-center gap-2"
+                  "cosmic-button w-full flex items-center justify-center gap-2 mt-4"
                 )}
               >
                 {isSubmitting ? "Sending..." : "Send Message"}

@@ -11,53 +11,49 @@ const navItems = [
 ];
 
 export const Navbar = () => {
-    // const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-    // useEffect(() => {
-    //   const handleScroll = () => {
-    //     setIsScrolled(window.screenY > 10);
-    //   };
-    //
-    //   window.addEventListener("scroll", handleScroll);
-    //   return () => window.removeEventListener("scroll", handleScroll);
-    // }, []);
     return (
         <>
             <nav
                 className={cn(
-                    "fixed w-full z-60 transition-all duration-300 backdrop-blur-lg",
-                    "py-3 bg-background/80  shadow-xs"
+                    "fixed top-0 w-full z-50 transition-all duration-300",
+                    "py-4 bg-background border-b border-border"
                 )}
             >
                 <div className="container flex items-center justify-between">
-                    <a
-                        className="text-xl font-bold text-primary flex items-center"
-                        href="#hero"
-                    >
-                        <span className="relative z-10">
-                            <span className="text-glow text-foreground"> DN </span>{" "}
-                            Portfolio
-                        </span>
-                    </a>
+                    <div className="flex items-center gap-8">
+                        <a
+                            className="text-lg font-bold text-foreground tracking-tight uppercase"
+                            href="#hero"
+                        >
+                            DN Portfolio
+                        </a>
 
-                    {/* desktop nav */}
-                    <div className="hidden md:flex space-x-8">
-                        {navItems.map((item, key) => (
-                            <a
-                                key={key}
-                                href={item.href}
-                                className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                            >
-                                {item.name}
-                            </a>
-                        ))}
+                        {/* desktop nav */}
+                        <div className="hidden md:flex space-x-6">
+                            {navItems.map((item, key) => (
+                                <a
+                                    key={key}
+                                    href={item.href}
+                                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                                >
+                                    {item.name}
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="hidden md:block">
+                        <a href="/CV.pdf" download className="cosmic-button py-2 px-5 text-xs">
+                            Resume
+                        </a>
                     </div>
 
                     {/* mobile nav button */}
                     <button
                         onClick={() => setIsMenuOpen((prev) => !prev)}
-                        className="md:hidden p-2 text-foreground z-60 relative"
+                        className="md:hidden p-2 text-foreground z-50 relative"
                         aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
                     >
                         {isMenuOpen ? <X size={24}/> : <Menu size={24}/>}
@@ -65,23 +61,23 @@ export const Navbar = () => {
                 </div>
             </nav>
 
-            {/* mobile menu - completely outside nav */}
+            {/* mobile menu */}
             {isMenuOpen && (
-                <div
-                    className="fixed inset-0 z-50 flex flex-col items-center justify-start md:hidden pt-20 bg-background"
-
-                >
-                    <div className="flex flex-col space-y-8 text-xl">
+                <div className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-background">
+                    <div className="flex flex-col space-y-6 text-2xl font-bold text-center">
                         {navItems.map((item, key) => (
                             <a
                                 key={key}
                                 href={item.href}
-                                className="text-foreground/80 hover:text-primary transition-colors duration-300"
+                                className="text-foreground hover:text-primary transition-colors duration-300"
                                 onClick={() => setIsMenuOpen(false)}
                             >
                                 {item.name}
                             </a>
                         ))}
+                        <a href="/CV.pdf" download className="mt-4 text-lg font-medium border-b border-foreground pb-1 inline-block w-max mx-auto">
+                            Download Resume
+                        </a>
                     </div>
                 </div>
             )}
