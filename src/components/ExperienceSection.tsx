@@ -16,31 +16,61 @@ export default function ExperienceSection() {
     return (
         <section id="experience" className="py-24 px-4 border-t-2 border-foreground bg-background" ref={revealRef as React.RefObject<HTMLElement>}>
             <div className="container mx-auto max-w-5xl">
-                <div className="mb-16 reveal-init delay-100">
-                    <h2 className="text-5xl md:text-6xl font-black tracking-tighter uppercase text-foreground">
-                        EXPERIENCE
-                    </h2>
-                </div>
+                <div className="relative pl-6 md:pl-[300px]">
+                    {/* Vertical Timeline Line */}
+                    <div className="absolute left-[8px] md:left-[280px] top-2 bottom-2 w-[2px] bg-foreground"></div>
 
-                <div className="space-y-12 reveal-init delay-200">
-                    {experiences.map((exp) => (
-                        <div key={exp.id} className="bg-white border-2 border-foreground p-8 neo-shadow transition-transform hover:-translate-y-1 hover:-translate-x-1">
-                            <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6 pb-6 border-b-2 border-foreground">
-                                <div>
-                                    <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tighter mb-2">{exp.role}</h3>
-                                    <h4 className="text-lg md:text-xl font-bold uppercase tracking-widest text-foreground">{exp.company}</h4>
+                    {/* Section Title */}
+                    <div className="mb-12 md:mb-0 md:absolute md:right-[calc(100%-250px)] md:top-0 md:text-right text-5xl md:text-7xl font-black tracking-tighter uppercase text-foreground z-10">
+                        EXPERIENCE
+                    </div>
+
+                    {/* Timeline Items */}
+                    <div className="space-y-16 reveal-init delay-200">
+                        {experiences.map((exp, idx) => {
+                            const isFirst = idx === 0;
+                            return (
+                                <div key={exp.id} className="relative">
+                                    {/* Timeline Node */}
+                                    {isFirst ? (
+                                        <div className="absolute left-[5px] md:left-[-63px] w-2 h-4 border-2 border-foreground bg-background z-10 top-[8px]"></div>
+                                    ) : (
+                                        <div className="absolute left-[3px] md:left-[-65px] w-3 h-3 bg-foreground z-10 top-[10px]"></div>
+                                    )}
+
+                                    {/* Content */}
+                                    <div className="space-y-4">
+                                        <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-foreground leading-tight">
+                                            {exp.role}
+                                        </h3>
+                                        
+                                        <div>
+                                            <span className="inline-block border-2 border-foreground bg-white text-foreground font-bold text-xs md:text-sm px-3 py-1 uppercase rounded-sm neo-shadow-sm">
+                                                {exp.company} • {exp.period}
+                                            </span>
+                                        </div>
+                                        
+                                        <ul className="space-y-3 pt-2">
+                                            <li className="flex items-start gap-3 text-foreground/90 font-medium text-base md:text-lg">
+                                                <span className="shrink-0 text-foreground">→</span>
+                                                <span>Specializing in building fast, intuitive, and scalable web interfaces using modern front-end technologies.</span>
+                                            </li>
+                                            <li className="flex items-start gap-3 text-foreground/90 font-medium text-base md:text-lg">
+                                                <span className="shrink-0 text-foreground">→</span>
+                                                <span>Implementing robust penetration testing methodologies to identify vulnerabilities.</span>
+                                            </li>
+                                            <li className="flex items-start gap-3 text-foreground/90 font-medium text-base md:text-lg">
+                                                <span className="shrink-0 text-foreground">→</span>
+                                                <span>Ensuring comprehensive application security and resilient codebases.</span>
+                                            </li>
+                                        </ul>
+                                    </div>
                                 </div>
-                                <span className="px-4 py-2 border-2 border-foreground bg-foreground text-background text-xs font-bold uppercase tracking-widest shrink-0 neo-shadow-sm">
-                                    {exp.period}
-                                </span>
-                            </div>
-                            <p className="font-medium text-foreground text-base leading-relaxed">
-                                {exp.description}
-                            </p>
-                        </div>
-                    ))}
+                            );
+                        })}
+                    </div>
                 </div>
             </div>
         </section>
     );
-};
+}
