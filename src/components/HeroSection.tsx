@@ -15,16 +15,16 @@ export default function HeroSection() {
                 >
                     {/* Typography */}
                     <div className="reveal-init delay-100 flex justify-center lg:justify-start lg:pl-12">
-                        <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[10rem] font-black tracking-tighter leading-none text-foreground uppercase">
+                        <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] font-black tracking-tighter leading-none text-foreground uppercase">
                             HI, I'M DINETH
                         </h1>
                     </div>
 
                     <div className="flex flex-col md:ml-24 lg:ml-48 space-y-8 max-w-2xl mx-auto lg:mx-0">
                         {/* Role with Vertical Line */}
-                        <div className="border-l-[3px] border-foreground pl-6 reveal-init delay-200 py-1">
+                        <div className="border-l-[5px] border-foreground pl-6 reveal-init delay-200 py-1">
                             <p className="text-sm md:text-base font-bold tracking-widest text-foreground uppercase leading-relaxed">
-                                CSE STUDENT <span className="mx-2 font-black">·</span> WEB DEVELOPER <span className="mx-2 font-black">·</span> CYBERSECURITY<br className="hidden md:block" /> ENTHUSIAST
+                                CSE STUDENT <span className="mx-2 font-black">·</span> WEB DEVELOPER <span className="mx-2 font-black">·</span> CYBERSECURITY ENTHUSIAST
                             </p>
                         </div>
 
