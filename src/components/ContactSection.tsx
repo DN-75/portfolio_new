@@ -18,7 +18,7 @@ export default function ContactSection () {
 
     setTimeout(() => {
       toast({
-        title: "Message sent!",
+        title: "MESSAGE SENT!",
         description: "Thank you for your message. I'll get back to you soon.",
       });
       setIsSubmitting(false);
@@ -26,14 +26,13 @@ export default function ContactSection () {
   };
   
   return (
-    <section id="contact" className="py-24 px-4 border-t border-border bg-background" ref={revealRef as React.RefObject<HTMLElement>}>
+    <section id="contact" className="py-24 px-4 border-t-2 border-foreground bg-background" ref={revealRef as React.RefObject<HTMLElement>}>
       <div className="container mx-auto max-w-6xl">
-        <div className="mb-16 text-center reveal-init delay-100">
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight uppercase">
-            Get In Touch
+        <div className="mb-16 reveal-init delay-100">
+          <h2 className="text-5xl md:text-6xl font-black tracking-tighter uppercase text-foreground">
+            GET IN TOUCH
           </h2>
-          <div className="w-16 h-1 bg-foreground mx-auto mt-4"></div>
-          <p className="mt-6 text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-6 text-foreground font-medium text-lg max-w-2xl">
             Have a project in mind or want to collaborate? Feel free to reach out.
             I'm always open to discussing new opportunities.
           </p>
@@ -41,69 +40,57 @@ export default function ContactSection () {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 reveal-init delay-200">
           <div className="space-y-12">
-            <div>
-              <h3 className="text-2xl font-bold mb-6 uppercase tracking-tight">Contact Information</h3>
+            <div className="bg-white border-2 border-foreground p-8 neo-shadow">
+              <h3 className="text-3xl font-black mb-8 uppercase tracking-tighter text-foreground">CONTACT INFO</h3>
               
               <div className="space-y-8">
-                <div className="flex items-start space-x-6">
-                  <div className="pt-1">
-                    <span className="text-sm font-bold tracking-widest text-muted-foreground uppercase">Email</span>
-                  </div>
-                  <div>
-                    <a
-                      href="mailto:dineth75nimsara75@gmail.com"
-                      className="text-lg font-medium text-foreground hover:text-muted-foreground transition-colors border-b border-transparent hover:border-foreground pb-1"
-                    >
-                      dineth75nimsara75@gmail.com
-                    </a>
-                  </div>
+                <div className="flex flex-col space-y-2">
+                  <span className="text-sm font-bold tracking-widest text-foreground uppercase">Email</span>
+                  <a
+                    href="mailto:dineth75nimsara75@gmail.com"
+                    className="text-lg font-bold text-foreground hover:underline transition-colors"
+                  >
+                    dineth75nimsara75@gmail.com
+                  </a>
                 </div>
                 
-                <div className="flex items-start space-x-6">
-                  <div className="pt-1">
-                    <span className="text-sm font-bold tracking-widest text-muted-foreground uppercase">Phone</span>
-                  </div>
-                  <div>
-                    <a
-                      href="tel:+94741214833"
-                      className="text-lg font-medium text-foreground hover:text-muted-foreground transition-colors border-b border-transparent hover:border-foreground pb-1"
-                    >
-                      +94741214833
-                    </a>
-                  </div>
+                <div className="flex flex-col space-y-2">
+                  <span className="text-sm font-bold tracking-widest text-foreground uppercase">Phone</span>
+                  <a
+                    href="tel:+94741214833"
+                    className="text-lg font-bold text-foreground hover:underline transition-colors"
+                  >
+                    +94741214833
+                  </a>
                 </div>
                 
-                <div className="flex items-start space-x-6">
-                  <div className="pt-1">
-                    <span className="text-sm font-bold tracking-widest text-muted-foreground uppercase">Location</span>
-                  </div>
-                  <div>
-                    <span className="text-lg font-medium text-foreground">
-                      Galle, Sri Lanka
-                    </span>
-                  </div>
+                <div className="flex flex-col space-y-2">
+                  <span className="text-sm font-bold tracking-widest text-foreground uppercase">Location</span>
+                  <span className="text-lg font-bold text-foreground">
+                    Galle, Sri Lanka
+                  </span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div>
-            <h3 className="text-2xl font-bold mb-6 uppercase tracking-tight">Send a Message</h3>
+          <div className="bg-white border-2 border-foreground p-8 neo-shadow">
+            <h3 className="text-3xl font-black mb-8 uppercase tracking-tighter text-foreground">SEND A MESSAGE</h3>
 
-            <form className="space-y-8" onSubmit={handleSubmit}>
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-sm font-bold tracking-widest text-muted-foreground uppercase mb-2"
+                  className="block text-sm font-bold tracking-widest text-foreground uppercase mb-2"
                 >
-                  Your Name
+                  YOUR NAME
                 </label>
                 <input
                   type="text"
                   id="name"
                   name="name"
                   required
-                  className="w-full py-3 bg-transparent border-b border-border focus:border-foreground outline-none transition-colors text-foreground"
+                  className="w-full p-4 bg-background border-2 border-foreground focus:outline-none focus:ring-2 focus:ring-foreground transition-all font-medium text-foreground"
                   placeholder="Dineth Nimsara"
                 />
               </div>
@@ -111,16 +98,16 @@ export default function ContactSection () {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-bold tracking-widest text-muted-foreground uppercase mb-2"
+                  className="block text-sm font-bold tracking-widest text-foreground uppercase mb-2"
                 >
-                  Your Email
+                  YOUR EMAIL
                 </label>
                 <input
                   type="email"
                   id="email"
                   name="email"
                   required
-                  className="w-full py-3 bg-transparent border-b border-border focus:border-foreground outline-none transition-colors text-foreground"
+                  className="w-full p-4 bg-background border-2 border-foreground focus:outline-none focus:ring-2 focus:ring-foreground transition-all font-medium text-foreground"
                   placeholder="john@gmail.com"
                 />
               </div>
@@ -128,16 +115,16 @@ export default function ContactSection () {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-sm font-bold tracking-widest text-muted-foreground uppercase mb-2"
+                  className="block text-sm font-bold tracking-widest text-foreground uppercase mb-2"
                 >
-                  Your Message
+                  YOUR MESSAGE
                 </label>
                 <textarea
                   id="message"
                   name="message"
                   required
-                  rows={4}
-                  className="w-full py-3 bg-transparent border-b border-border focus:border-foreground outline-none transition-colors text-foreground resize-none"
+                  rows={5}
+                  className="w-full p-4 bg-background border-2 border-foreground focus:outline-none focus:ring-2 focus:ring-foreground transition-all font-medium text-foreground resize-none"
                   placeholder="Hello, I'd like to talk about..."
                 />
               </div>
@@ -146,11 +133,11 @@ export default function ContactSection () {
                 type="submit"
                 disabled={isSubmitting}
                 className={cn(
-                  "cosmic-button w-full flex items-center justify-center gap-2 mt-4"
+                  "w-full flex items-center justify-center gap-3 bg-foreground text-background font-bold uppercase text-sm tracking-widest py-4 px-8 neo-border neo-shadow-sm hover:translate-y-1 hover:translate-x-1 hover:shadow-none transition-all mt-4"
                 )}
               >
-                {isSubmitting ? "Sending..." : "Send Message"}
-                <Send size={16} />
+                {isSubmitting ? "SENDING..." : "SEND MESSAGE"}
+                <Send size={20} strokeWidth={2.5} />
               </button>
             </form>
           </div>

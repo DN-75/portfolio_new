@@ -6,48 +6,43 @@ export default function HeroSection() {
     return (
         <section
             id="hero"
-            className="relative min-h-[100dvh] flex items-center pt-24 pb-12 px-4"
+            className="relative min-h-[100dvh] flex flex-col justify-center pt-24 pb-12 px-4 md:px-8 lg:px-16 bg-background"
         >
-            <div className="container mx-auto">
+            <div className="container mx-auto max-w-6xl">
                 <div 
                     ref={revealRef as React.RefObject<HTMLDivElement>} 
-                    className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center"
+                    className="flex flex-col space-y-10 md:space-y-14"
                 >
-                    {/* Text Column */}
-                    <div className="order-2 lg:order-1 space-y-8 max-w-2xl">
-                        <div className="space-y-4">
-                            <p className="text-sm font-bold tracking-widest text-muted-foreground uppercase reveal-init delay-100">
-                                Hi, I'm
-                            </p>
-                            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.9] text-foreground reveal-init delay-200">
-                                DINETH<br />NIMSARA
-                            </h1>
-                        </div>
-
-                        <p className="text-lg md:text-xl text-muted-foreground leading-relaxed reveal-init delay-300">
-                            I build modern, intuitive web interfaces and reinforce them with strong security testing. I’m an undergraduate at the University of Moratuwa, Department of Computer Science and Engineering.
-                        </p>
-
-                        <div className="pt-4 flex flex-wrap gap-4 reveal-init delay-400">
-                            <a href="#projects" className="cosmic-button">
-                                View My Work
-                            </a>
-                            <a href="/CV.pdf" download className="cosmic-button-outline">
-                                Download CV
-                            </a>
-                        </div>
+                    {/* Typography */}
+                    <div className="reveal-init delay-100 flex justify-center lg:justify-start lg:pl-12">
+                        <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[10rem] font-black tracking-tighter leading-none text-foreground uppercase">
+                            HI, I'M DINETH
+                        </h1>
                     </div>
 
-                    {/* Image Column */}
-                    <div className="order-1 lg:order-2 flex justify-center lg:justify-end reveal-init delay-300">
-                        <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[400px] lg:h-[480px] rounded-lg overflow-hidden border border-border shadow-2xl">
-                            <img 
-                                src="/dineth .jpg" 
-                                alt="Dineth Nimsara" 
-                                className="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-700"
-                            />
-                            {/* Decorative framing */}
-                            <div className="absolute inset-0 ring-1 ring-inset ring-black/10 z-10 pointer-events-none"></div>
+                    <div className="flex flex-col md:ml-24 lg:ml-48 space-y-8 max-w-2xl mx-auto lg:mx-0">
+                        {/* Role with Vertical Line */}
+                        <div className="border-l-[3px] border-foreground pl-6 reveal-init delay-200 py-1">
+                            <p className="text-sm md:text-base font-bold tracking-widest text-foreground uppercase leading-relaxed">
+                                CSE STUDENT <span className="mx-2 font-black">·</span> WEB DEVELOPER <span className="mx-2 font-black">·</span> CYBERSECURITY<br className="hidden md:block" /> ENTHUSIAST
+                            </p>
+                        </div>
+
+                        {/* Description */}
+                        <div className="pl-6 reveal-init delay-300">
+                            <p className="text-base md:text-lg font-medium text-foreground/80 leading-relaxed">
+                                Passionate about building secure, scalable web applications and exploring the intricacies of network security. Currently pursuing a degree in Computer Science Engineering with a strong focus on bridging the gap between elegant code and robust defense mechanisms.
+                            </p>
+                        </div>
+
+                        {/* Buttons */}
+                        <div className="pl-6 pt-2 flex flex-wrap gap-4 reveal-init delay-400">
+                            <a href="#projects" className="bg-foreground text-background font-bold uppercase text-xs md:text-sm tracking-widest py-4 px-8 border-2 border-foreground hover:bg-background hover:text-foreground transition-colors">
+                                VIEW MY PROJECTS
+                            </a>
+                            <a href="/CV.pdf" download className="bg-transparent text-foreground font-bold uppercase text-xs md:text-sm tracking-widest py-4 px-8 border-2 border-foreground hover:bg-foreground hover:text-background transition-colors">
+                                DOWNLOAD RESUME
+                            </a>
                         </div>
                     </div>
                 </div>

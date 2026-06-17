@@ -19,16 +19,16 @@ export const Navbar = () => {
             <nav
                 className={cn(
                     "fixed top-0 w-full z-50 transition-all duration-300",
-                    "py-4 bg-background border-b border-border"
+                    "py-5 bg-background border-b-2 border-border"
                 )}
             >
                 <div className="container flex items-center justify-between">
                     <div className="flex items-center gap-8">
                         <a
-                            className="text-lg font-bold text-foreground tracking-tight uppercase"
+                            className="text-xl font-bold text-foreground tracking-tighter uppercase"
                             href="#hero"
                         >
-                            DN Portfolio
+                            DN PORTFOLIO
                         </a>
 
                         {/* desktop nav */}
@@ -37,7 +37,7 @@ export const Navbar = () => {
                                 <a
                                     key={key}
                                     href={item.href}
-                                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                                    className="text-sm font-bold uppercase text-foreground hover:bg-foreground hover:text-background px-3 py-1 transition-colors"
                                 >
                                     {item.name}
                                 </a>
@@ -46,7 +46,7 @@ export const Navbar = () => {
                     </div>
 
                     <div className="hidden md:block">
-                        <a href="/CV.pdf" download className="cosmic-button py-2 px-5 text-xs">
+                        <a href="/CV.pdf" download className="bg-foreground text-background font-bold uppercase text-xs tracking-widest py-3 px-6 rounded-full hover:bg-background hover:text-foreground neo-border transition-colors">
                             Resume
                         </a>
                     </div>
@@ -54,10 +54,10 @@ export const Navbar = () => {
                     {/* mobile nav button */}
                     <button
                         onClick={() => setIsMenuOpen((prev) => !prev)}
-                        className="md:hidden p-2 text-foreground z-50 relative"
+                        className="md:hidden p-2 text-foreground z-50 relative focus:outline-none"
                         aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
                     >
-                        {isMenuOpen ? <X size={24}/> : <Menu size={24}/>}
+                        {isMenuOpen ? <X size={28} strokeWidth={2.5}/> : <Menu size={28} strokeWidth={2.5}/>}
                     </button>
                 </div>
             </nav>
@@ -70,13 +70,13 @@ export const Navbar = () => {
                             <a
                                 key={key}
                                 href={item.href}
-                                className="text-foreground hover:text-primary transition-colors duration-300"
+                                className="text-foreground uppercase tracking-tight hover:bg-foreground hover:text-background px-4 py-2 transition-colors duration-300"
                                 onClick={() => setIsMenuOpen(false)}
                             >
                                 {item.name}
                             </a>
                         ))}
-                        <a href="/CV.pdf" download className="mt-4 text-lg font-medium border-b border-foreground pb-1 inline-block w-max mx-auto">
+                        <a href="/CV.pdf" download className="mt-8 text-lg font-bold uppercase tracking-widest neo-border px-8 py-3 bg-foreground text-background hover:bg-background hover:text-foreground transition-colors inline-block w-max mx-auto">
                             Download Resume
                         </a>
                     </div>

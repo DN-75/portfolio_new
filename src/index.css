@@ -17,21 +17,21 @@
 
 @layer base {
   :root {
-    --background: 42 30% 93%; /* #F4F0E6 */
-    --foreground: 0 0% 10%; /* #1A1A1A */
+    --background: 42 35% 92%; /* #F3EFE0 */
+    --foreground: 0 0% 0%; /* #000000 */
 
-    --card: 42 22% 88%; /* #E8E3D7 */
+    --card: 0 0% 100%; /* #FFFFFF */
     
-    --primary: 0 0% 10%; /* #1A1A1A */
-    --primary-foreground: 42 30% 93%; /* #F4F0E6 */
+    --primary: 0 0% 0%; /* #000000 */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
 
-    --secondary: 42 22% 88%; /* #E8E3D7 */
-    --secondary-foreground: 0 0% 20%;
+    --secondary: 42 20% 85%; /* #E0DBCF */
+    --secondary-foreground: 0 0% 0%; /* #000000 */
     
-    --muted: 42 22% 88%;
+    --muted: 42 20% 85%;
     --muted-foreground: 0 0% 30%; /* #4D4D4D */
 
-    --border: 42 15% 82%; /* #D6D1C7 */
+    --border: 0 0% 0%; /* #000000 */
   }
 
   * {
@@ -44,13 +44,13 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', 'Geist', 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    font-family: 'Inter', 'SF Pro Display', 'Helvetica Neue', sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
     line-height: 1.6;
   }
   
   h1, h2, h3, h4, h5, h6, .font-sans {
-    font-family: 'Inter', 'Geist', 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    font-family: 'Inter', 'Space Grotesk', sans-serif;
     letter-spacing: -0.02em;
   }
 
@@ -62,6 +62,18 @@
   body.overflow-hidden {
     overflow: hidden;
   }
+}
+
+@utility neo-shadow {
+  box-shadow: 6px 6px 0px 0px #000000;
+}
+
+@utility neo-shadow-sm {
+  box-shadow: 4px 4px 0px 0px #000000;
+}
+
+@utility neo-border {
+  border: 2px solid #000000;
 }
 
 @utility container {

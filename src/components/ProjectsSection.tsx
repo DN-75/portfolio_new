@@ -76,65 +76,46 @@ export default function ProjectsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-init delay-200">
+        <div className="grid grid-cols-1 gap-16 reveal-init delay-200">
           {projects.map((project, index) => {
-            // Generating a dummy date or use index to show variety
-            const dates = ["June 2, 2026", "May 28, 2026", "March 11, 2026"];
-            const date = dates[index % dates.length];
-            const primaryCategory = project.tags.length > 0 ? project.tags[0] : "Project";
-
             return (
               <div
                 key={project.id}
-                className="group bg-card rounded-[24px] overflow-hidden flex flex-col card-hover cursor-pointer transition-all duration-300 hover:-translate-y-1"
+                className="relative w-full border-2 border-foreground bg-foreground neo-shadow group cursor-pointer"
                 onClick={() => setSelectedProject(project)}
               >
                 {/* Image Section */}
-                <div className="h-40 overflow-hidden relative border-b border-border/30 bg-secondary/50 shrink-0">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <span className="bg-white text-black px-6 py-2 rounded-full font-bold text-sm transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                      View Details
-                    </span>
-                  </div>
-                </div>
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-72 md:h-[500px] object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-700 opacity-90 group-hover:opacity-100"
+                />
 
-                {/* Content Section */}
-                <div className="p-6 flex flex-col flex-grow">
-                  <div className="flex-grow">
-                    <h3 className="text-xl font-medium mb-2 text-foreground tracking-tight">
-                      {project.title}
-                    </h3>
-                    <p className="font-serif text-muted-foreground text-base leading-relaxed mb-5 line-clamp-3">
-                      {project.description}
-                    </p>
+                {/* Overlapping Content Box */}
+                <div className="absolute bottom-4 left-4 md:bottom-8 md:left-8 bg-white border-2 border-foreground p-6 md:p-8 max-w-sm md:max-w-md neo-shadow-sm transition-transform duration-300 group-hover:-translate-y-2 group-hover:-translate-x-2">
+                  <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-foreground mb-3">
+                    {project.title}
+                  </h3>
+                  <p className="font-medium text-sm md:text-base text-foreground mb-6 line-clamp-2">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {project.tags.slice(0, 3).map((tag, idx) => (
+                      <span key={idx} className="px-3 py-1 text-[10px] md:text-xs font-bold border-2 border-foreground uppercase bg-secondary text-foreground tracking-widest">
+                        {tag}
+                      </span>
+                    ))}
+                    {project.tags.length > 3 && (
+                      <span className="px-3 py-1 text-[10px] md:text-xs font-bold border-2 border-foreground uppercase bg-secondary text-foreground tracking-widest">
+                        +{project.tags.length - 3}
+                      </span>
+                    )}
                   </div>
 
-                  <div className="mt-auto">
-                    <div className="pt-4 pb-1 border-t border-border/80 mb-5 flex flex-col gap-2">
-                      <span className="text-[11px] font-semibold tracking-widest text-foreground/70 uppercase">Technologies</span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tags.slice(0, 4).map((tag, idx) => (
-                          <span key={idx} className="px-2 py-1 text-[11px] font-medium bg-foreground/[0.03] border border-border/80 rounded-md text-foreground/80">
-                            {tag}
-                          </span>
-                        ))}
-                        {project.tags.length > 4 && (
-                          <span className="px-2 py-1 text-[11px] font-medium bg-foreground/[0.03] border border-border/80 rounded-md text-foreground/80">
-                            +{project.tags.length - 4}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <button className="bg-[#191919] hover:bg-black text-white text-sm font-medium px-5 py-2.5 rounded-lg inline-flex items-center transition-colors w-full justify-center">
-                      View project <span className="ml-2">→</span>
-                    </button>
-                  </div>
+                  <button className="bg-foreground text-background font-bold uppercase text-xs md:text-sm tracking-widest py-3 px-6 neo-border neo-shadow hover:translate-y-1 hover:translate-x-1 hover:shadow-none transition-all w-full">
+                    VIEW PROJECT
+                  </button>
                 </div>
               </div>
             );
