@@ -40,7 +40,7 @@ export default function SkillsSection() {
                     {skillCategories.map((category, idx) => (
                         <div 
                             key={idx}
-                            className="bg-white border-2 border-foreground p-8 neo-shadow transition-transform hover:-translate-y-1 hover:-translate-x-1"
+                            className="bg-background border-2 border-foreground p-8 neo-shadow transition-transform hover:-translate-y-1 hover:-translate-x-1"
                         >
                             <div className="flex items-center gap-4 mb-6 pb-6 border-b-2 border-foreground">
                                 <div className="text-foreground">
@@ -53,7 +53,7 @@ export default function SkillsSection() {
                                 {category.skills.map((skill, skillIdx) => (
                                     <span 
                                         key={skillIdx}
-                                        className="px-4 py-2 text-xs md:text-sm font-bold tracking-widest uppercase border-2 border-foreground bg-secondary text-foreground"
+                                        className="px-4 py-2 text-xs md:text-sm font-bold tracking-widest uppercase border-2 border-foreground bg-neutral-50 text-foreground"
                                     >
                                         {skill}
                                     </span>

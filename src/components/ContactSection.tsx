@@ -40,7 +40,7 @@ export default function ContactSection () {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 reveal-init delay-200">
           <div className="space-y-12">
-            <div className="bg-white border-2 border-foreground p-8 neo-shadow">
+            <div className="bg-background border-2 border-foreground p-8 neo-shadow">
               <h3 className="text-3xl font-black mb-8 uppercase tracking-tighter text-foreground">CONTACT INFO</h3>
               
               <div className="space-y-8">
@@ -74,7 +74,7 @@ export default function ContactSection () {
             </div>
           </div>
 
-          <div className="bg-white border-2 border-foreground p-8 neo-shadow">
+          <div className="bg-background border-2 border-foreground p-8 neo-shadow">
             <h3 className="text-3xl font-black mb-8 uppercase tracking-tighter text-foreground">SEND A MESSAGE</h3>
 
             <form className="space-y-6" onSubmit={handleSubmit}>
@@ -90,7 +90,7 @@ export default function ContactSection () {
                   id="name"
                   name="name"
                   required
-                  className="w-full p-4 bg-background border-2 border-foreground focus:outline-none focus:ring-2 focus:ring-foreground transition-all font-medium text-foreground"
+                  className="w-full p-4 bg-white neo-shadow-sm border-2 border-foreground focus:outline-none focus:ring-2 focus:ring-foreground transition-all font-medium text-foreground"
                   placeholder="Dineth Nimsara"
                 />
               </div>
@@ -107,7 +107,7 @@ export default function ContactSection () {
                   id="email"
                   name="email"
                   required
-                  className="w-full p-4 bg-background border-2 border-foreground focus:outline-none focus:ring-2 focus:ring-foreground transition-all font-medium text-foreground"
+                  className="w-full p-4 bg-white neo-shadow-sm border-2 border-foreground focus:outline-none focus:ring-2 focus:ring-foreground transition-all font-medium text-foreground"
                   placeholder="john@gmail.com"
                 />
               </div>
@@ -124,7 +124,7 @@ export default function ContactSection () {
                   name="message"
                   required
                   rows={5}
-                  className="w-full p-4 bg-background border-2 border-foreground focus:outline-none focus:ring-2 focus:ring-foreground transition-all font-medium text-foreground resize-none"
+                  className="w-full p-4 bg-white neo-shadow-sm border-2 border-foreground focus:outline-none focus:ring-2 focus:ring-foreground transition-all font-medium text-foreground resize-none"
                   placeholder="Hello, I'd like to talk about..."
                 />
               </div>
@@ -133,7 +133,7 @@ export default function ContactSection () {
                 type="submit"
                 disabled={isSubmitting}
                 className={cn(
-                  "w-full flex items-center justify-center gap-3 bg-foreground text-background font-bold uppercase text-sm tracking-widest py-4 px-8 neo-border neo-shadow-sm hover:translate-y-1 hover:translate-x-1 hover:shadow-none transition-all mt-4"
+                  "w-full flex items-center justify-center gap-3 bg-foreground text-background font-bold uppercase text-sm tracking-widest py-4 px-8 neo-border hover:translate-y-1 hover:scale-105 hover:bg-white hover:text-black cursor-pointer transition-all mt-4"
                 )}
               >
                 {isSubmitting ? "SENDING..." : "SEND MESSAGE"}

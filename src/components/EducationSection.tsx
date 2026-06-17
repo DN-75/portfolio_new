@@ -24,7 +24,7 @@ export default function EducationSection() {
 
                 <div className="space-y-12 reveal-init delay-200">
                     {education.map((edu) => (
-                        <div key={edu.id} className="bg-white border-2 border-foreground p-8 neo-shadow transition-transform hover:-translate-y-1 hover:-translate-x-1">
+                        <div key={edu.id} className="bg-background border-2 border-foreground p-8 neo-shadow transition-transform hover:-translate-y-1 hover:-translate-x-1">
                             <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6 pb-6 border-b-2 border-foreground">
                                 <div>
                                     <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tighter mb-2">{edu.institution}</h3>

@@ -42,7 +42,7 @@ export default function BlogSection() {
                             href={blogUrl} 
                             target="_blank" 
                             rel="noreferrer"
-                            className="bg-white border-2 border-foreground p-8 neo-shadow flex flex-col group hover:-translate-y-1 hover:-translate-x-1 transition-transform"
+                            className="bg-background border-2 border-foreground p-8 neo-shadow flex flex-col group hover:-translate-y-1 hover:-translate-x-1 transition-transform"
                         >
                             <div className="flex items-center justify-between mb-6 pb-6 border-b-2 border-foreground text-xs font-bold tracking-widest text-foreground uppercase">
                                 <span>{post.date}</span>
@@ -65,7 +65,7 @@ export default function BlogSection() {
                 </div>
 
                 <div className="reveal-init delay-300">
-                    <a href={blogUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 bg-foreground text-background font-bold uppercase text-sm tracking-widest py-4 px-8 neo-border neo-shadow hover:translate-y-1 hover:translate-x-1 hover:shadow-none transition-all w-full md:w-auto justify-center">
+                    <a href={blogUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 bg-foreground text-background font-bold uppercase text-sm tracking-widest py-4 px-8 neo-border  hover:translate-y-1 hover:scale-105 hover:shadow-none transition-all w-full md:w-auto justify-center">
                         VISIT FULL BLOG <ArrowRight size={20} strokeWidth={3} />
                     </a>
                 </div>

@@ -77,7 +77,7 @@ export default function ProjectsSection() {
         </div>
 
         <div className="grid grid-cols-1 gap-16 reveal-init delay-200">
-          {projects.map((project, index) => {
+          {projects.map((project) => {
             return (
               <div
                 key={project.id}
