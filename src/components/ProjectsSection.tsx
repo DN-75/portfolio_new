@@ -2,60 +2,61 @@ import { useState } from "react";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import ProjectDetailModal from "./ProjectDetailModal";
 import type { ProjectData } from "./ProjectDetailModal";
+import { Github, ExternalLink } from "lucide-react";
 
 const projects: ProjectData[] = [
   {
     id: 1,
-    title: "InternConnect",
-    description: "A website to find and share internship opportunities.",
-    longDescription: "InternConnect is a comprehensive platform designed to bridge the gap between students seeking internships and companies offering them. It features a robust search and filtering system, allowing users to find opportunities that match their specific skills and interests.\n\nThe platform includes user profiles for both students and employers, application tracking, and an integrated messaging system to facilitate communication.",
-    image: "/projects/project1.png",
-    images: ["/projects/project1.png"], // Placeholder, replace with actual screenshots
-    tags: ["React", "TailwindCSS", "TypeScript", "Node.js", "Express", "MongoDB"],
+    title: "SecureVault",
+    description: "A highly secure file storage web application focusing on end-to-end encryption and zero-knowledge architecture.",
+    longDescription: "SecureVault is a next-generation file security platform. It provides end-to-end client-side encryption, meaning files are encrypted in the browser before being uploaded, ensuring complete privacy.\n\nBuilt on a zero-knowledge architecture, even server administrators cannot access user data. Key features include secure file sharing via time-limited link generation, real-time download alerts, and multi-factor authentication.",
+    image: "/projects/securevault.png",
+    images: ["/projects/securevault.png"],
+    tags: ["Web App", "Security"],
     demoUrl: "https://interconnect-three.vercel.app/",
     githubUrl: "https://github.com/DN-75/Term-1-Project",
     features: [
-      "Advanced search and filtering for internships",
-      "User authentication and role-based access control",
-      "Interactive dashboard for tracking applications",
-      "Responsive design for mobile and desktop"
+      "Client-side AES-GCM 256-bit encryption",
+      "Zero-knowledge key exchange protocol",
+      "Time-restricted and password-protected sharing links",
+      "Comprehensive activity logging and security audits"
     ],
-    challenges: "One of the main challenges was designing an intuitive and efficient database schema to handle complex relationships between users, companies, and applications. We solved this by using MongoDB's flexible document model and optimizing queries with proper indexing."
+    challenges: "Developing high-performance encryption in Javascript without blocking the main UI thread was challenging. We solved this by offloading cryptography tasks to Web Workers."
   },
   {
     id: 2,
-    title: "Trinity Showdown Dashboard",
-    description: "A registration dashboard website for the Trinity Showdown e-sports event.",
-    longDescription: "This dashboard was custom-built for the Trinity Showdown e-sports tournament to streamline the registration and team management process. It provides a centralized hub for participants to sign up, manage their rosters, and view tournament brackets.\n\nThe admin interface allows organizers to easily review applications, manage the event schedule, and communicate with participants.",
-    image: "/projects/project2.png",
-    images: ["/projects/project2.png"],
-    tags: ["TypeScript", "React", "TailwindCSS", "Supabase"],
+    title: "NetScan Pro",
+    description: "A lightweight, fast network vulnerability scanner built in Python, designed for rapid reconnaissance during initial pentesting phases.",
+    longDescription: "NetScan Pro is a utility for network security analysts and administrators. It scans local subnets, discovers active hosts, maps open ports, and attempts to perform service banner grabbing to identify potential vulnerabilities.\n\nIt features an interactive terminal interface alongside HTML report generation for post-scan documentation.",
+    image: "/projects/netscan.png",
+    images: ["/projects/netscan.png"],
+    tags: ["Security Tool", "Python"],
     demoUrl: "https://trinity-showdown.vercel.app/",
     githubUrl: "https://github.com/DN-75/Bolt-site-2",
     features: [
-      "Secure team registration and roster management",
-      "Real-time updates for tournament brackets",
-      "Admin dashboard for event organizers",
-      "Integration with Discord for notifications"
+      "High-speed asynchronous port scanning",
+      "Passive OS fingerprinting and service detection",
+      "Automated CVE lookup against scanned services",
+      "HTML and JSON report exporting"
     ]
   },
   {
     id: 3,
-    title: "Landing Page Template",
-    description: "A simple, responsive landing page template created as a demo.",
-    longDescription: "A versatile, high-performance landing page template designed for SaaS products and digital services. Focuses on conversion rate optimization through strategic layout, compelling copy sections, and clear calls to action.\n\nBuilt with modern web standards to ensure perfect scores on Lighthouse for performance, accessibility, and SEO.",
-    image: "/projects/project3.png",
-    images: ["/projects/project3.png"],
-    tags: ["React", "Typescript", "TailwindCSS", "Framer Motion"],
+    title: "Trinity Showdown",
+    description: "A custom tournament registration dashboard and bracket management application built for competitive e-sports events.",
+    longDescription: "A custom tournament hub designed to handle large-scale competitive gaming registrations. Includes user authentication, team roster editing, and live tournament brackets updating.\n\nOrganizers have access to a rich admin dashboard to coordinate matches, input scores, and broadcast announcements to players.",
+    image: "/projects/project2.png",
+    images: ["/projects/project2.png"],
+    tags: ["React", "Typescript", "Supabase"],
     demoUrl: "https://admin-dashboard-eight-theta-55.vercel.app/",
     githubUrl: "https://github.com/DN-75/admin-dashboard",
     features: [
-      "Highly optimized for performance and SEO",
-      "Fully responsive and mobile-first approach",
-      "Customizable theme and typography",
-      "Smooth scroll animations and interactions"
+      "Real-time bracket generation and score updates",
+      "Discord webhook integrations for automated match alerts",
+      "Secure payment processing for entry fees",
+      "Responsive admin dashboard with analytical graphs"
     ]
-  },
+  }
 ];
 
 export default function ProjectsSection() {
@@ -63,59 +64,136 @@ export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
 
   return (
-    <section id="projects" className="py-24 px-4 border-t border-border bg-secondary/30" ref={revealRef as React.RefObject<HTMLElement>}>
+    <section id="projects" className="py-24 px-4 border-t-2 border-foreground bg-background" ref={revealRef as React.RefObject<HTMLElement>}>
       <div className="container mx-auto max-w-6xl">
-        <div className="mb-16 text-center reveal-init delay-100">
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight uppercase">
+        <div className="mb-20 text-center reveal-init delay-100">
+          <h2 
+            className="text-5xl md:text-6xl font-black tracking-tight uppercase text-foreground"
+            style={{ textShadow: '2px 2px 0px hsl(var(--background)), 4px 4px 0px hsl(var(--foreground))' }}
+          >
             Featured Projects
           </h2>
-          <div className="w-16 h-1 bg-foreground mx-auto mt-4"></div>
-          <p className="mt-6 text-muted-foreground max-w-2xl mx-auto">
-            A selection of my recent work. Click on any project to view detailed information, 
-            technologies used, and key features.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 gap-16 reveal-init delay-200">
-          {projects.map((project) => {
+          {projects.map((project, idx) => {
+            const isImageLeft = idx % 2 === 0;
+            const rotationClass = idx % 2 === 0 ? "rotate-[-1.2deg]" : "rotate-[1.2deg]";
+            
             return (
               <div
                 key={project.id}
-                className="relative w-full border-2 border-foreground bg-foreground neo-shadow group cursor-pointer"
+                className={`relative w-full border-[3px] border-foreground bg-background neo-shadow group cursor-pointer transition-all duration-300 hover:rotate-0 hover:translate-x-[6px] hover:translate-y-[6px] hover:shadow-none ${rotationClass}`}
                 onClick={() => setSelectedProject(project)}
               >
-                {/* Image Section */}
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-72 md:h-[500px] object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-700 opacity-90 group-hover:opacity-100"
-                />
-
-                {/* Overlapping Content Box */}
-                <div className="absolute bottom-4 left-4 md:bottom-8 md:left-8 bg-white border-2 border-foreground p-6 md:p-8 max-w-sm md:max-w-md neo-shadow-sm transition-transform duration-300 group-hover:-translate-y-2 group-hover:-translate-x-2">
-                  <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-foreground mb-3">
-                    {project.title}
-                  </h3>
-                  <p className="font-medium text-sm md:text-base text-foreground mb-6 line-clamp-2">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.tags.slice(0, 3).map((tag, idx) => (
-                      <span key={idx} className="px-3 py-1 text-[10px] md:text-xs font-bold border-2 border-foreground uppercase bg-secondary text-foreground tracking-widest">
-                        {tag}
-                      </span>
-                    ))}
-                    {project.tags.length > 3 && (
-                      <span className="px-3 py-1 text-[10px] md:text-xs font-bold border-2 border-foreground uppercase bg-secondary text-foreground tracking-widest">
-                        +{project.tags.length - 3}
-                      </span>
-                    )}
-                  </div>
-
-                  <button className="bg-foreground text-background font-bold uppercase text-xs md:text-sm tracking-widest py-3 px-6 neo-border neo-shadow hover:translate-y-1 hover:translate-x-1 hover:shadow-none transition-all w-full">
-                    VIEW PROJECT
-                  </button>
+                <div className="grid grid-cols-1 lg:grid-cols-2">
+                  {isImageLeft ? (
+                    <>
+                      {/* Image Left */}
+                      <div className="w-full h-64 lg:h-auto min-h-[260px] lg:min-h-[380px] bg-foreground relative overflow-hidden">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-500"
+                        />
+                      </div>
+                      {/* Text Right */}
+                      <div className="p-6 md:p-10 flex flex-col justify-between border-t-[3px] lg:border-t-0 lg:border-l-[3px] border-foreground bg-background">
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between gap-4 flex-wrap">
+                            <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-foreground">
+                              {project.title}
+                            </h3>
+                            <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                              {project.githubUrl && (
+                                <a 
+                                  href={project.githubUrl} 
+                                  target="_blank" 
+                                  rel="noopener noreferrer" 
+                                  className="w-8 h-8 border-2 border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200"
+                                >
+                                  <Github size={16} className="text-foreground" />
+                                </a>
+                              )}
+                              {project.demoUrl && (
+                                <a 
+                                  href={project.demoUrl} 
+                                  target="_blank" 
+                                  rel="noopener noreferrer" 
+                                  className="w-8 h-8 border-2 border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200"
+                                >
+                                  <ExternalLink size={16} className="text-foreground" />
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                          <p className="text-foreground/85 font-medium text-sm md:text-base leading-relaxed">
+                            {project.description}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap gap-2 mt-6">
+                          {project.tags.map((tag, tagIdx) => (
+                            <span key={tagIdx} className="px-3 py-1 bg-foreground text-background font-bold text-[10px] md:text-xs tracking-wider uppercase border border-foreground">
+                              {tag.toUpperCase()}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      {/* Text Left */}
+                      <div className="p-6 md:p-10 flex flex-col justify-between order-2 lg:order-1 border-t-[3px] lg:border-t-0 lg:border-r-[3px] border-foreground bg-background">
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between gap-4 flex-wrap">
+                            <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-foreground">
+                              {project.title}
+                            </h3>
+                            <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                              {project.githubUrl && (
+                                <a 
+                                  href={project.githubUrl} 
+                                  target="_blank" 
+                                  rel="noopener noreferrer" 
+                                  className="w-8 h-8 border-2 border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200"
+                                >
+                                  <Github size={16} className="text-foreground" />
+                                </a>
+                              )}
+                              {project.demoUrl && (
+                                <a 
+                                  href={project.demoUrl} 
+                                  target="_blank" 
+                                  rel="noopener noreferrer" 
+                                  className="w-8 h-8 border-2 border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200"
+                                >
+                                  <ExternalLink size={16} className="text-foreground" />
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                          <p className="text-foreground/85 font-medium text-sm md:text-base leading-relaxed">
+                            {project.description}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap gap-2 mt-6">
+                          {project.tags.map((tag, tagIdx) => (
+                            <span key={tagIdx} className="px-3 py-1 bg-foreground text-background font-bold text-[10px] md:text-xs tracking-wider uppercase border border-foreground">
+                              {tag.toUpperCase()}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      {/* Image Right */}
+                      <div className="w-full h-64 lg:h-auto min-h-[260px] lg:min-h-[380px] bg-foreground order-1 lg:order-2 relative overflow-hidden">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-500"
+                        />
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             );
@@ -129,4 +207,4 @@ export default function ProjectsSection() {
       />
     </section>
   );
-};
+}
