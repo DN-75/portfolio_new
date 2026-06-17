@@ -7,56 +7,56 @@ import { Github, ExternalLink } from "lucide-react";
 const projects: ProjectData[] = [
   {
     id: 1,
-    title: "SecureVault",
-    description: "A highly secure file storage web application focusing on end-to-end encryption and zero-knowledge architecture.",
-    longDescription: "SecureVault is a next-generation file security platform. It provides end-to-end client-side encryption, meaning files are encrypted in the browser before being uploaded, ensuring complete privacy.\n\nBuilt on a zero-knowledge architecture, even server administrators cannot access user data. Key features include secure file sharing via time-limited link generation, real-time download alerts, and multi-factor authentication.",
-    image: "/projects/securevault.png",
-    images: ["/projects/securevault.png"],
-    tags: ["Web App", "Security"],
+    title: "InternConnect",
+    description: "A website to find and share internship opportunities.",
+    longDescription: "InternConnect is a comprehensive platform designed to bridge the gap between students seeking internships and companies offering them. It features a robust search and filtering system, allowing users to find opportunities that match their specific skills and interests.\n\nThe platform includes user profiles for both students and employers, application tracking, and an integrated messaging system to facilitate communication.",
+    image: "/projects/project1.png",
+    images: ["/projects/project1.png"], // Placeholder, replace with actual screenshots
+    tags: ["React", "TailwindCSS", "TypeScript", "Node.js", "Express", "MongoDB"],
     demoUrl: "https://interconnect-three.vercel.app/",
     githubUrl: "https://github.com/DN-75/Term-1-Project",
     features: [
-      "Client-side AES-GCM 256-bit encryption",
-      "Zero-knowledge key exchange protocol",
-      "Time-restricted and password-protected sharing links",
-      "Comprehensive activity logging and security audits"
+      "Advanced search and filtering for internships",
+      "User authentication and role-based access control",
+      "Interactive dashboard for tracking applications",
+      "Responsive design for mobile and desktop"
     ],
-    challenges: "Developing high-performance encryption in Javascript without blocking the main UI thread was challenging. We solved this by offloading cryptography tasks to Web Workers."
+    challenges: "One of the main challenges was designing an intuitive and efficient database schema to handle complex relationships between users, companies, and applications. We solved this by using MongoDB's flexible document model and optimizing queries with proper indexing."
   },
   {
     id: 2,
-    title: "NetScan Pro",
-    description: "A lightweight, fast network vulnerability scanner built in Python, designed for rapid reconnaissance during initial pentesting phases.",
-    longDescription: "NetScan Pro is a utility for network security analysts and administrators. It scans local subnets, discovers active hosts, maps open ports, and attempts to perform service banner grabbing to identify potential vulnerabilities.\n\nIt features an interactive terminal interface alongside HTML report generation for post-scan documentation.",
-    image: "/projects/netscan.png",
-    images: ["/projects/netscan.png"],
-    tags: ["Security Tool", "Python"],
+    title: "Trinity Showdown Dashboard",
+    description: "A registration dashboard website for the Trinity Showdown e-sports event.",
+    longDescription: "This dashboard was custom-built for the Trinity Showdown e-sports tournament to streamline the registration and team management process. It provides a centralized hub for participants to sign up, manage their rosters, and view tournament brackets.\n\nThe admin interface allows organizers to easily review applications, manage the event schedule, and communicate with participants.",
+    image: "/projects/project2.png",
+    images: ["/projects/project2.png"],
+    tags: ["TypeScript", "React", "TailwindCSS", "Supabase"],
     demoUrl: "https://trinity-showdown.vercel.app/",
     githubUrl: "https://github.com/DN-75/Bolt-site-2",
     features: [
-      "High-speed asynchronous port scanning",
-      "Passive OS fingerprinting and service detection",
-      "Automated CVE lookup against scanned services",
-      "HTML and JSON report exporting"
+      "Secure team registration and roster management",
+      "Real-time updates for tournament brackets",
+      "Admin dashboard for event organizers",
+      "Integration with Discord for notifications"
     ]
   },
   {
     id: 3,
-    title: "Trinity Showdown",
-    description: "A custom tournament registration dashboard and bracket management application built for competitive e-sports events.",
-    longDescription: "A custom tournament hub designed to handle large-scale competitive gaming registrations. Includes user authentication, team roster editing, and live tournament brackets updating.\n\nOrganizers have access to a rich admin dashboard to coordinate matches, input scores, and broadcast announcements to players.",
-    image: "/projects/project2.png",
-    images: ["/projects/project2.png"],
-    tags: ["React", "Typescript", "Supabase"],
+    title: "Landing Page Template",
+    description: "A simple, responsive landing page template created as a demo.",
+    longDescription: "A versatile, high-performance landing page template designed for SaaS products and digital services. Focuses on conversion rate optimization through strategic layout, compelling copy sections, and clear calls to action.\n\nBuilt with modern web standards to ensure perfect scores on Lighthouse for performance, accessibility, and SEO.",
+    image: "/projects/project3.png",
+    images: ["/projects/project3.png"],
+    tags: ["React", "Typescript", "TailwindCSS", "Framer Motion"],
     demoUrl: "https://admin-dashboard-eight-theta-55.vercel.app/",
     githubUrl: "https://github.com/DN-75/admin-dashboard",
     features: [
-      "Real-time bracket generation and score updates",
-      "Discord webhook integrations for automated match alerts",
-      "Secure payment processing for entry fees",
-      "Responsive admin dashboard with analytical graphs"
+      "Highly optimized for performance and SEO",
+      "Fully responsive and mobile-first approach",
+      "Customizable theme and typography",
+      "Smooth scroll animations and interactions"
     ]
-  }
+  },
 ];
 
 export default function ProjectsSection() {
