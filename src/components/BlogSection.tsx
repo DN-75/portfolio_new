@@ -42,7 +42,7 @@ export default function BlogSection() {
                             href={blogUrl} 
                             target="_blank" 
                             rel="noreferrer"
-                            className="bg-background border-2 border-foreground p-8 neo-shadow flex flex-col group hover:-translate-y-1 hover:-translate-x-1 transition-transform"
+                            className="bg-background/90 border-2 border-foreground p-8 neo-shadow flex flex-col group hover:-translate-y-1 hover:-translate-x-1 transition-transform"
                         >
                             <div className="flex items-center justify-between mb-6 pb-6 border-b-2 border-foreground text-xs font-bold tracking-widest text-foreground uppercase">
                                 <span>{post.date}</span>

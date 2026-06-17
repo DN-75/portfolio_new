@@ -31,7 +31,7 @@ export default function EducationSection() {
                     {education.map((edu) => (
                         <div 
                             key={edu.id} 
-                            className="bg-background border-[3px] border-foreground p-8 md:p-10 neo-shadow transition-all duration-300 hover:translate-x-[6px] hover:translate-y-[6px] hover:shadow-none cursor-default"
+                            className="bg-background/90 border-[3px] border-foreground p-8 md:p-10 neo-shadow transition-all duration-300 hover:translate-x-[6px] hover:translate-y-[6px] hover:shadow-none cursor-default"
                         >
                             <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-6 pb-6 border-b-[3px] border-foreground">
                                 <div>

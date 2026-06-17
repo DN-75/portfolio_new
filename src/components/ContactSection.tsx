@@ -1,19 +1,15 @@
-import {
-  Send,
-} from "lucide-react";
-import { cn } from "../lib/utils";
-import { useToast } from "../hooks/use-toast";
 import { useState } from "react";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { useToast } from "../hooks/use-toast";
+import { Code, Briefcase, Mail, MessageSquare } from "lucide-react";
 
-export default function ContactSection () {
+export default function ContactSection() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const revealRef = useScrollReveal();
 
-  const handleSubmit = (e: { preventDefault: () => void; }) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
     setIsSubmitting(true);
 
     setTimeout(() => {
@@ -24,125 +20,138 @@ export default function ContactSection () {
       setIsSubmitting(false);
     }, 1500);
   };
-  
+
   return (
     <section id="contact" className="py-24 px-4 border-t-2 border-foreground bg-background" ref={revealRef as React.RefObject<HTMLElement>}>
       <div className="container mx-auto max-w-6xl">
-        <div className="mb-16 reveal-init delay-100">
-          <h2 className="text-5xl md:text-6xl font-black tracking-tighter uppercase text-foreground">
-            GET IN TOUCH
-          </h2>
-          <p className="mt-6 text-foreground font-medium text-lg max-w-2xl">
-            Have a project in mind or want to collaborate? Feel free to reach out.
-            I'm always open to discussing new opportunities.
-          </p>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start reveal-init delay-200">
+          
+          {/* Left Column: Header, Text, Social Buttons */}
+          <div className="lg:col-span-5 space-y-8">
+            <h2 
+              className="text-5xl md:text-6xl font-black tracking-tight uppercase text-foreground leading-none"
+              // style={{ textShadow: '2px 2px 0px hsl(var(--background)), 4px 4px 0px hsl(var(--foreground))' }}
+            >
+              GET IN <br /> TOUCH
+            </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 reveal-init delay-200">
-          <div className="space-y-12">
-            <div className="bg-background border-2 border-foreground p-8 neo-shadow">
-              <h3 className="text-3xl font-black mb-8 uppercase tracking-tighter text-foreground">CONTACT INFO</h3>
-              
-              <div className="space-y-8">
-                <div className="flex flex-col space-y-2">
-                  <span className="text-sm font-bold tracking-widest text-foreground uppercase">Email</span>
-                  <a
-                    href="mailto:dineth75nimsara75@gmail.com"
-                    className="text-lg font-bold text-foreground hover:underline transition-colors"
-                  >
-                    dineth75nimsara75@gmail.com
-                  </a>
-                </div>
-                
-                <div className="flex flex-col space-y-2">
-                  <span className="text-sm font-bold tracking-widest text-foreground uppercase">Phone</span>
-                  <a
-                    href="tel:+94741214833"
-                    className="text-lg font-bold text-foreground hover:underline transition-colors"
-                  >
-                    +94741214833
-                  </a>
-                </div>
-                
-                <div className="flex flex-col space-y-2">
-                  <span className="text-sm font-bold tracking-widest text-foreground uppercase">Location</span>
-                  <span className="text-lg font-bold text-foreground">
-                    Galle, Sri Lanka
-                  </span>
-                </div>
-              </div>
+            <div className="border-l-[3px] border-foreground pl-6 py-1">
+              <p className="text-foreground font-medium text-lg leading-relaxed">
+                Whether you have a question about my work, a potential project, or just want to discuss cybersecurity and web development, my inbox is always open. I'll try my best to get back to you!
+              </p>
+            </div>
+
+            {/* Social Squares */}
+            <div className="flex gap-4 pt-4">
+              <a 
+                href="https://github.com/DN-75" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="w-12 h-12 border-[3px] border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all duration-200 cursor-pointer"
+                aria-label="GitHub"
+              >
+                <Code size={20} className="text-foreground" />
+              </a>
+              <a 
+                href="https://www.linkedin.com/in/dineth-nimsara/" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="w-12 h-12 border-[3px] border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all duration-200 cursor-pointer"
+                aria-label="LinkedIn"
+              >
+                <Briefcase size={20} className="text-foreground" />
+              </a>
+              <a 
+                href="mailto:dineth75nimsara75@gmail.com" 
+                className="w-12 h-12 border-[3px] border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all duration-200 cursor-pointer"
+                aria-label="Email"
+              >
+                <Mail size={20} className="text-foreground" />
+              </a>
+              <a 
+                href="https://twitter.com/" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="w-12 h-12 border-[3px] border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all duration-200 cursor-pointer"
+                aria-label="Message"
+              >
+                <MessageSquare size={20} className="text-foreground" />
+              </a>
             </div>
           </div>
 
-          <div className="bg-background border-2 border-foreground p-8 neo-shadow">
-            <h3 className="text-3xl font-black mb-8 uppercase tracking-tighter text-foreground">SEND A MESSAGE</h3>
-
+          {/* Right Column: Message Form Card */}
+          <div className="lg:col-span-7 bg-background/90 border-[3px] border-foreground p-8 md:p-10 neo-shadow">
             <form className="space-y-6" onSubmit={handleSubmit}>
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-bold tracking-widest text-foreground uppercase mb-2"
-                >
-                  YOUR NAME
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label htmlFor="name" className="text-xs md:text-sm font-bold tracking-widest text-foreground uppercase block">
+                    Name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="John Doe"
+                    className="w-full p-4 bg-white border-2 border-foreground shadow-[3px_3px_0px_#000] focus:outline-none focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-none transition-all font-medium text-foreground"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="email" className="text-xs md:text-sm font-bold tracking-widest text-foreground uppercase block">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="john@example.cc"
+                    className="w-full p-4 bg-white border-2 border-foreground shadow-[3px_3px_0px_#000] focus:outline-none focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-none transition-all font-medium text-foreground"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="subject" className="text-xs md:text-sm font-bold tracking-widest text-foreground uppercase block">
+                  Subject
                 </label>
                 <input
                   type="text"
-                  id="name"
-                  name="name"
+                  id="subject"
+                  name="subject"
                   required
-                  className="w-full p-4 bg-white neo-shadow-sm border-2 border-foreground focus:outline-none focus:ring-2 focus:ring-foreground transition-all font-medium text-foreground"
-                  placeholder="Dineth Nimsara"
+                  placeholder="Project Inquiry"
+                  className="w-full p-4 bg-white border-2 border-foreground shadow-[3px_3px_0px_#000] focus:outline-none focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-none transition-all font-medium text-foreground"
                 />
               </div>
 
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-bold tracking-widest text-foreground uppercase mb-2"
-                >
-                  YOUR EMAIL
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  className="w-full p-4 bg-white neo-shadow-sm border-2 border-foreground focus:outline-none focus:ring-2 focus:ring-foreground transition-all font-medium text-foreground"
-                  placeholder="john@gmail.com"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-bold tracking-widest text-foreground uppercase mb-2"
-                >
-                  YOUR MESSAGE
+              <div className="space-y-2">
+                <label htmlFor="message" className="text-xs md:text-sm font-bold tracking-widest text-foreground uppercase block">
+                  Message
                 </label>
                 <textarea
                   id="message"
                   name="message"
                   required
-                  rows={5}
-                  className="w-full p-4 bg-white neo-shadow-sm border-2 border-foreground focus:outline-none focus:ring-2 focus:ring-foreground transition-all font-medium text-foreground resize-none"
-                  placeholder="Hello, I'd like to talk about..."
+                  rows={4}
+                  placeholder="Hello..."
+                  className="w-full p-4 bg-white border-2 border-foreground shadow-[3px_3px_0px_#000] focus:outline-none focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-none transition-all font-medium text-foreground resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={cn(
-                  "w-full flex items-center justify-center gap-3 bg-foreground text-background font-bold uppercase text-sm tracking-widest py-4 px-8 neo-border hover:translate-y-1 hover:scale-105 hover:bg-white hover:text-black cursor-pointer transition-all mt-4"
-                )}
+                className="w-full bg-foreground text-background font-black uppercase text-sm tracking-widest py-4 border-2 border-foreground hover:bg-background hover:text-foreground transition-all duration-200 cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? "SENDING..." : "SEND MESSAGE"}
-                <Send size={20} strokeWidth={2.5} />
               </button>
             </form>
           </div>
+
         </div>
       </div>
     </section>
   );
-};
+}
