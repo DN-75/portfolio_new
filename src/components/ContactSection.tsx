@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useToast } from "../hooks/use-toast";
-import { Code, Briefcase, Mail, MessageSquare } from "lucide-react";
+import { FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp } from "react-icons/fa";
 
 export default function ContactSection() {
   const { toast } = useToast();
@@ -50,7 +50,7 @@ export default function ContactSection() {
                 className="w-12 h-12 border-[3px] border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all duration-200 cursor-pointer"
                 aria-label="GitHub"
               >
-                <Code size={20} className="text-foreground" />
+                <FaGithub size={20} className="text-foreground" />
               </a>
               <a 
                 href="https://www.linkedin.com/in/dineth-nimsara/" 
@@ -59,23 +59,23 @@ export default function ContactSection() {
                 className="w-12 h-12 border-[3px] border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all duration-200 cursor-pointer"
                 aria-label="LinkedIn"
               >
-                <Briefcase size={20} className="text-foreground" />
+                <FaLinkedin size={20} className="text-foreground" />
               </a>
               <a 
                 href="mailto:dineth75nimsara75@gmail.com" 
                 className="w-12 h-12 border-[3px] border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all duration-200 cursor-pointer"
                 aria-label="Email"
               >
-                <Mail size={20} className="text-foreground" />
+                <FaEnvelope size={20} className="text-foreground" />
               </a>
               <a 
-                href="https://twitter.com/" 
+                href="https://wa.me/94741214833" 
                 target="_blank" 
                 rel="noreferrer" 
                 className="w-12 h-12 border-[3px] border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all duration-200 cursor-pointer"
-                aria-label="Message"
+                aria-label="WhatsApp"
               >
-                <MessageSquare size={20} className="text-foreground" />
+                <FaWhatsapp size={22} className="text-foreground" />
               </a>
             </div>
           </div>
