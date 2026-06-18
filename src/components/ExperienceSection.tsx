@@ -16,15 +16,15 @@ export default function ExperienceSection() {
     return (
         <section id="experience" className="py-24 px-4 border-t-2 border-foreground bg-background" ref={revealRef as React.RefObject<HTMLElement>}>
             <div className="container mx-auto max-w-6xl">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-0 relative">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 relative">
                     
                     {/* Left Column: Title (sticky on desktop, normal flow on mobile) */}
-                    <div className="col-span-1 md:col-span-5 text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter uppercase text-foreground text-left md:text-right pr-0 md:pr-6 md:sticky md:top-24 mb-12 md:mb-0 md:translate-x-[12px] z-10 select-none">
+                    <div className="col-span-1 lg:col-span-5 text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-black tracking-tighter uppercase text-foreground text-left lg:text-right pr-0 lg:pr-8 lg:sticky lg:top-24 mb-12 lg:mb-0 z-10 select-none break-words">
                         EXPERIENCE
                     </div>
 
                     {/* Right Column: Timeline Content */}
-                    <div className="col-span-1 md:col-span-7 relative pl-8 md:pl-16 py-2 space-y-16">
+                    <div className="col-span-1 lg:col-span-7 relative pl-8 lg:pl-16 py-2 space-y-16">
                         {/* Vertical Timeline Line */}
                         <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-foreground"></div>
 
@@ -36,9 +36,9 @@ export default function ExperienceSection() {
                                     <div key={exp.id} className="relative">
                                         {/* Timeline Node */}
                                         {isFirst ? (
-                                            <div className="absolute left-[-36px] md:left-[-68px] w-2 h-4 border-2 border-foreground bg-background z-20 top-[8px]"></div>
+                                            <div className="absolute left-[-36px] lg:left-[-68px] w-2 h-4 border-2 border-foreground bg-background z-20 top-[8px]"></div>
                                         ) : (
-                                            <div className="absolute left-[-38px] md:left-[-70px] w-3 h-3 bg-foreground z-20 top-[10px]"></div>
+                                            <div className="absolute left-[-38px] lg:left-[-70px] w-3 h-3 bg-foreground z-20 top-[10px]"></div>
                                         )}
 
                                         {/* Content */}

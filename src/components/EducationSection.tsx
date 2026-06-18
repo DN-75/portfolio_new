@@ -42,7 +42,7 @@ export default function EducationSection() {
                                         {edu.institution}
                                     </h4>
                                 </div>
-                                <span className="px-4 py-2 border-2 border-foreground bg-foreground text-background text-xs font-bold uppercase tracking-widest shrink-0 neo-shadow-sm">
+                                <span className="px-4 py-2 border-2 border-foreground bg-foreground text-background text-xs font-bold uppercase tracking-widest shrink-0">
                                     {edu.period}
                                 </span>
                             </div>
