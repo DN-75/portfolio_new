@@ -39,10 +39,10 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm" onClick={onClose}>
       <div 
-        className="bg-card w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-lg shadow-2xl relative flex flex-col"
+        className="bg-background/90 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-lg shadow-2xl relative flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 bg-card/90 backdrop-blur-md border-b border-border p-4 flex justify-between items-center z-10">
+        <div className="sticky top-0 bg-background backdrop-blur-md border-b border-border p-4 flex justify-between items-center z-10">
           <h2 className="text-2xl font-bold text-foreground">{project.title}</h2>
           <button 
             onClick={onClose}
@@ -57,7 +57,7 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
           {/* Media Section */}
           <div className="space-y-4">
             {project.videoUrl ? (
-              <div className="aspect-video w-full rounded-md overflow-hidden bg-secondary/50 border border-border">
+              <div className="aspect-video w-full rounded-md overflow-hidden bg-background border border-border">
                 <iframe 
                   src={project.videoUrl} 
                   title={`${project.title} Demo`}
@@ -67,7 +67,7 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
               </div>
             ) : (
               project.images.length > 0 && (
-                <div className="relative aspect-video w-full rounded-md overflow-hidden bg-secondary/50 border border-border group">
+                <div className="relative aspect-video w-full rounded-md overflow-hidden bg-background border border-border group">
                   <img 
                     src={project.images[currentImageIndex]} 
                     alt={`${project.title} screenshot ${currentImageIndex + 1}`} 

@@ -1,0 +1,60 @@
+[
+  [
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\public\\dineth .jpg"
+  ],
+  [
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\public\\projects\\netscan.png"
+  ],
+  [
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\public\\projects\\project1.png"
+  ],
+  [
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\public\\projects\\project2.png"
+  ],
+  [
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\public\\projects\\project3.png"
+  ],
+  [
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\public\\projects\\securevault.png"
+  ],
+  [
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\public\\vite.svg"
+  ],
+  [
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\assets\\react.svg"
+  ],
+  [
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\eslint.config.js",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\package.json",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\tsconfig.app.json",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\tsconfig.json",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\tsconfig.node.json",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\vite.config.ts",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\README.md",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\index.html",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\public\\CV.pdf",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\App.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\main.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\components\\AboutSection.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\components\\BlogSection.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\components\\ContactSection.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\components\\EducationSection.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\components\\ExperienceSection.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\components\\Footer.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\components\\HeroSection.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\components\\Navbar.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\components\\ProjectDetailModal.tsx"
+  ],
+  [
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\components\\ProjectsSection.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\components\\SkillsSection.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\components\\ui\\toast.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\components\\ui\\toaster.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\hooks\\use-toast.ts",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\hooks\\useBodyScrollLock.ts",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\hooks\\useScrollReveal.ts",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\lib\\utils.ts",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\pages\\Home.tsx",
+    "D:\\DN-75\\Edu\\DN\\Web Development\\React\\portfolio\\src\\pages\\NotFound.tsx"
+  ]
+]

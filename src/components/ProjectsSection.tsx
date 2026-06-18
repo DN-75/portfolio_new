@@ -69,7 +69,7 @@ export default function ProjectsSection() {
         <div className="mb-20 text-center reveal-init delay-100">
           <h2 
             className="text-5xl md:text-6xl font-black tracking-tight uppercase text-foreground"
-            style={{ textShadow: '2px 2px 0px hsl(var(--background)), 4px 4px 0px hsl(var(--foreground))' }}
+            // style={{ textShadow: '2px 2px 0px hsl(var(--background)), 4px 4px 0px hsl(var(--foreground))' }}
           >
             Featured Projects
           </h2>
