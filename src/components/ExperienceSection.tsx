@@ -3,10 +3,30 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 const experiences = [
     {
         id: 1,
-        role: "WEB DEVELOPER & PENETRATION TESTER",
-        company: "FREELANCE",
-        period: "2022 - PRESENT",
-        description: "Specializing in building fast, intuitive, and scalable web interfaces using modern front-end technologies while bringing a strong background in penetration testing to identify vulnerabilities and ensure application security.",
+        role: "WEB DEVELOPER",
+        company: "MORA SPIRIT CLUB",
+        period: "2026 - PRESENT",
+        bullets: [
+            "Working as a web developer for the Mora Spirit Club of University of Moratuwa."
+        ]
+    },
+    {
+        id: 2,
+        role: "WEB DEVELOPER",
+        company: "TEAM FALCONE",
+        period: "2026 - PRESENT",
+        bullets: [
+            "Working as a web developer in Team Falcone, University of Moratuwa."
+        ]
+    },
+    {
+        id: 3,
+        role: "EDITOR",
+        company: "IEEE SIGNAL PROCESSING SOCIETY",
+        period: "PAST",
+        bullets: [
+            "Worked as an editor in the IEEE Signal Processing Society, University of Moratuwa."
+        ]
     }
 ];
 
@@ -29,17 +49,13 @@ export default function ExperienceSection() {
                         <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-foreground"></div>
 
                         {/* Timeline Items */}
-                        <div className="space-y-16 reveal-init delay-200">
+                        <div className="space-y-6 reveal-init delay-200">
                             {experiences.map((exp, idx) => {
                                 const isFirst = idx === 0;
                                 return (
                                     <div key={exp.id} className="relative">
                                         {/* Timeline Node */}
-                                        {isFirst ? (
-                                            <div className="absolute left-[-36px] lg:left-[-68px] w-2 h-4 border-2 border-foreground bg-background z-20 top-[8px]"></div>
-                                        ) : (
-                                            <div className="absolute left-[-38px] lg:left-[-70px] w-3 h-3 bg-foreground z-20 top-[10px]"></div>
-                                        )}
+                                        <div className="absolute left-[-38px] lg:left-[-70px] w-3 h-3 bg-foreground z-20 top-[10px]"></div>
 
                                         {/* Content */}
                                         <div className="space-y-4">
@@ -48,24 +64,18 @@ export default function ExperienceSection() {
                                             </h3>
                                             
                                             <div>
-                                                <span className="inline-block border-2 border-foreground bg-white text-foreground font-bold text-xs md:text-sm px-3 py-1 uppercase rounded-sm neo-shadow-sm">
+                                                <span className="inline-block border-2 border-foreground bg-background text-foreground font-bold text-xs md:text-sm px-3 py-1 uppercase rounded-sm neo-shadow-sm">
                                                     {exp.company} • {exp.period}
                                                 </span>
                                             </div>
                                             
                                             <ul className="space-y-3 pt-2">
-                                                <li className="flex items-start gap-3 text-foreground/90 font-medium text-base md:text-lg">
-                                                    <span className="shrink-0 text-foreground">→</span>
-                                                    <span>Specializing in building fast, intuitive, and scalable web interfaces using modern front-end technologies.</span>
-                                                </li>
-                                                <li className="flex items-start gap-3 text-foreground/90 font-medium text-base md:text-lg">
-                                                    <span className="shrink-0 text-foreground">→</span>
-                                                    <span>Implementing robust penetration testing methodologies to identify vulnerabilities.</span>
-                                                </li>
-                                                <li className="flex items-start gap-3 text-foreground/90 font-medium text-base md:text-lg">
-                                                    <span className="shrink-0 text-foreground">→</span>
-                                                    <span>Ensuring comprehensive application security and resilient codebases.</span>
-                                                </li>
+                                                {exp.bullets.map((bullet, i) => (
+                                                    <li key={i} className="flex items-start gap-3 text-foreground/90 font-medium text-base md:text-lg">
+                                                        <span className="shrink-0 text-foreground">→</span>
+                                                        <span>{bullet}</span>
+                                                    </li>
+                                                ))}
                                             </ul>
                                         </div>
                                     </div>

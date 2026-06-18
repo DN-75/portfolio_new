@@ -6,38 +6,21 @@ import { Github, ExternalLink } from "lucide-react";
 
 const projects: ProjectData[] = [
   {
-    id: 1,
-    title: "InternConnect",
-    description: "A website to find and share internship opportunities.",
-    longDescription: "InternConnect is a comprehensive platform designed to bridge the gap between students seeking internships and companies offering them. It features a robust search and filtering system, allowing users to find opportunities that match their specific skills and interests.\n\nThe platform includes user profiles for both students and employers, application tracking, and an integrated messaging system to facilitate communication.",
-    image: "/projects/project1.png",
-    images: ["/projects/project1.png"], // Placeholder, replace with actual screenshots
-    tags: ["React", "TailwindCSS", "TypeScript", "Node.js", "Express", "MongoDB"],
-    demoUrl: "https://interconnect-three.vercel.app/",
-    githubUrl: "https://github.com/DN-75/Term-1-Project",
-    features: [
-      "Advanced search and filtering for internships",
-      "User authentication and role-based access control",
-      "Interactive dashboard for tracking applications",
-      "Responsive design for mobile and desktop"
-    ],
-    challenges: "One of the main challenges was designing an intuitive and efficient database schema to handle complex relationships between users, companies, and applications. We solved this by using MongoDB's flexible document model and optimizing queries with proper indexing."
-  },
-  {
     id: 2,
     title: "Trinity Showdown Dashboard",
-    description: "A registration dashboard website for the Trinity Showdown e-sports event.",
-    longDescription: "This dashboard was custom-built for the Trinity Showdown e-sports tournament to streamline the registration and team management process. It provides a centralized hub for participants to sign up, manage their rosters, and view tournament brackets.\n\nThe admin interface allows organizers to easily review applications, manage the event schedule, and communicate with participants.",
+    description: "A registration and tournament dashboard for the Trinity Showdown e-sports event featuring a live countdown, game categories, and dynamic team listings.",
+    longDescription: "Trinity Showdown Dashboard is a custom-built web application for the Trinity Showdown e-sports tournament. It features a live countdown timer to the event, lists the tournament game categories, and showcases registered teams in real-time.\n\nTo keep operations lightweight, team registration is handled via Google Forms, and registered team data (names and logos) is dynamically fetched from a Google Sheet. The application is built with React, Tailwind CSS, and TypeScript, and is deployed on Vercel.",
     image: "/projects/project2.png",
     images: ["/projects/project2.png"],
-    tags: ["TypeScript", "React", "TailwindCSS", "Supabase"],
+    tags: ["React", "TailwindCSS", "TypeScript", "Google Sheets API"],
     demoUrl: "https://trinity-showdown.vercel.app/",
     githubUrl: "https://github.com/DN-75/Bolt-site-2",
     features: [
-      "Secure team registration and roster management",
-      "Real-time updates for tournament brackets",
-      "Admin dashboard for event organizers",
-      "Integration with Discord for notifications"
+      "Live event countdown timer",
+      "Showcase of tournament game categories",
+      "Dynamic fetching and rendering of registered teams & logos from Google Sheets",
+      "Seamless integration with Google Forms for registrations",
+      "Optimized production build deployed on Vercel"
     ]
   },
   {
@@ -55,6 +38,23 @@ const projects: ProjectData[] = [
       "Fully responsive and mobile-first approach",
       "Customizable theme and typography",
       "Smooth scroll animations and interactions"
+    ]
+  },
+  {
+    id: 1,
+    title: "InternConnect",
+    description: "A responsive frontend landing page designed to showcase internship opportunities and connect students with companies.",
+    longDescription: "InternConnect is a modern, responsive landing page built to connect students looking for internship opportunities with prospective employers. It features an interactive UI layout demonstrating internship listings, search filter ideas, and clean layout patterns.\n\nBuilt entirely as a static frontend application without a backend database, it focuses on delivering a smooth and intuitive user interface using React, Tailwind CSS, and TypeScript.",
+    image: "/projects/project1.png",
+    images: ["/projects/project1.png"], // Placeholder, replace with actual screenshots
+    tags: ["React", "TailwindCSS", "TypeScript"],
+    demoUrl: "https://interconnect-three.vercel.app/",
+    githubUrl: "https://github.com/DN-75/Term-1-Project",
+    features: [
+      "Modern and fully responsive design",
+      "Interactive mock search and filtering component",
+      "Clean visual hierarchy for internship listings",
+      "Call-to-action sections for both student candidates and companies"
     ]
   },
 ];

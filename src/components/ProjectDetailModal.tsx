@@ -124,7 +124,7 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
               {project.features && project.features.length > 0 && (
                 <div>
                   <h3 className="text-xl font-bold mb-3 border-b border-border pb-2">Key Features</h3>
-                  <ul className="list-disc list-inside text-muted-foreground space-y-2">
+                  <ul className="list-disc list-outside text-muted-foreground space-y-2">
                     {project.features.map((feature, idx) => (
                       <li key={idx}>{feature}</li>
                     ))}

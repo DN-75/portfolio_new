@@ -40,19 +40,19 @@ export default function AboutSection() {
                         <div className="grid grid-cols-3 gap-4 pt-4">
                             {/* Stat 1 */}
                             <div className="bg-background border-[3px] border-foreground p-4 md:p-6 flex flex-col items-center justify-center text-center neo-shadow-sm hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all duration-200 cursor-default">
-                                <span className="text-3xl md:text-4xl font-black text-foreground">10+</span>
+                                <span className="text-3xl md:text-4xl font-black text-foreground">3+</span>
                                 <span className="text-[10px] md:text-xs font-bold tracking-widest text-foreground uppercase mt-1">Projects</span>
                             </div>
                             
                             {/* Stat 2 */}
                             <div className="bg-background border-[3px] border-foreground p-4 md:p-6 flex flex-col items-center justify-center text-center neo-shadow-sm hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all duration-200 cursor-default">
-                                <span className="text-3xl md:text-4xl font-black text-foreground">3</span>
-                                <span className="text-[10px] md:text-xs font-bold tracking-widest text-foreground uppercase mt-1">CTFs</span>
+                                <span className="text-3xl md:text-4xl font-black text-foreground">20+</span>
+                                <span className="text-[10px] md:text-xs font-bold tracking-widest text-foreground uppercase mt-1">Blog Posts</span>
                             </div>
                             
                             {/* Stat 3 */}
                             <div className="bg-background border-[3px] border-foreground p-4 md:p-6 flex flex-col items-center justify-center text-center neo-shadow-sm hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all duration-200 cursor-default">
-                                <span className="text-3xl md:text-4xl font-black text-foreground">2</span>
+                                <span className="text-3xl md:text-4xl font-black text-foreground">1</span>
                                 <span className="text-[10px] md:text-xs font-bold tracking-widest text-foreground uppercase mt-1">Internships</span>
                             </div>
                         </div>

@@ -6,7 +6,7 @@ export default function HeroSection() {
     return (
         <section
             id="hero"
-            className="relative min-h-[100dvh] flex flex-col justify-center pt-24 pb-12 px-4 md:px-8 lg:px-16 bg-background"
+            className="relative min-h-[100dvh] w-full overflow-x-hidden flex flex-col justify-center pt-24 pb-12 px-2 md:px-8 lg:px-16 bg-background"
         >
             <div className="container mx-auto max-w-6xl">
                 <div 
@@ -14,17 +14,17 @@ export default function HeroSection() {
                     className="flex flex-col space-y-10 md:space-y-14"
                 >
                     {/* Typography */}
-                    <div className="reveal-init delay-100 flex justify-center lg:justify-start lg:pl-12">
-                        <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] font-black tracking-tighter leading-none text-foreground uppercase">
+                    <div className="reveal-init delay-100 flex justify-center lg:justify-start lg:pl-12 text-center lg:text-left">
+                        <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-[7rem] font-black tracking-tighter leading-none text-foreground uppercase">
                             HI, I'M DINETH
                         </h1>
                     </div>
 
-                    <div className="flex flex-col md:ml-24 lg:ml-48 space-y-8 max-w-2xl mx-auto lg:mx-0">
+                    <div className="flex flex-col md:ml-24 lg:ml-48 space-y-8 max-w-2xl mx-auto lg:mx-0 w-full">
                         {/* Role with Vertical Line */}
-                        <div className="border-l-[5px] border-foreground pl-6 reveal-init delay-200 py-1">
-                            <p className="text-sm md:text-base font-bold tracking-widest text-foreground uppercase leading-relaxed">
-                                CSE STUDENT <span className="mx-2 font-black">·</span> WEB DEVELOPER <span className="mx-2 font-black">·</span> CYBERSECURITY ENTHUSIAST
+                        <div className="border-l-[4px] sm:border-l-[5px] border-foreground pl-4 sm:pl-6 reveal-init delay-200 py-1">
+                            <p className="text-[clamp(0.57rem,2vw,1rem)] font-bold tracking-tighter sm:tracking-widest text-foreground uppercase leading-relaxed whitespace-nowrap">
+                                CSE STUDENT <span className="mx-1 sm:mx-2 font-black">·</span> WEB DEVELOPER <span className="mx-1 sm:mx-2 font-black">·</span> CYBERSECURITY ENTHUSIAST
                             </p>
                         </div>
 

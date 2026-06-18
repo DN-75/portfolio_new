@@ -5,22 +5,22 @@ const skillCategories = [
     {
         title: "WEB DEV",
         icon: <Code className="h-8 w-8" strokeWidth={2.5} />,
-        skills: ["HTML/CSS", "JavaScript", "React", "TypeScript", "Tailwind CSS", "Next.js"]
+        skills: ["HTML/CSS", "JavaScript", "React", "TypeScript", "Tailwind CSS", "Next.js", "Java", "C++", "Express.js", "PostgreSQL", "Supabase"]
     },
     {
         title: "CYBERSECURITY",
         icon: <Shield className="h-8 w-8" strokeWidth={2.5} />,
-        skills: ["Network Security", "Ethical Hacking", "Penetration Testing", "Vulnerability Assessment", "Cryptography"]
+        skills: ["Network Security", "Ethical Hacking", "Penetration Testing", "Vulnerability Assessment", "Cryptography", "Digital Forensics"]
     },
     {
         title: "TOOLS",
         icon: <Wrench className="h-8 w-8" strokeWidth={2.5} />,
-        skills: ["Git/GitHub", "Pycharm", "Wireshark", "VS Code", "Kali Linux", "Burp Suite", "Metasploit"]
+        skills: ["Git/GitHub", "Pycharm", "Wireshark", "VS Code", "Kali Linux", "Burp Suite", "Metasploit", "SQLMap", "Nmap", "Docker"]
     },
     {
         title: "SOFT SKILLS",
         icon: <Users className="h-8 w-8" strokeWidth={2.5} />,
-        skills: ["Team Work", "Communication", "Problem Solving", "Time Management"]
+        skills: ["Team Work", "Communication", "Problem Solving", "Time Management", "Creative Thinking"]
     }
 ];
 
