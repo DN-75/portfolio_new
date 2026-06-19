@@ -50,8 +50,7 @@ export default function ExperienceSection() {
 
                         {/* Timeline Items */}
                         <div className="space-y-6 reveal-init delay-200">
-                            {experiences.map((exp, idx) => {
-                                const isFirst = idx === 0;
+                            {experiences.map((exp) => {
                                 return (
                                     <div key={exp.id} className="relative">
                                         {/* Timeline Node */}

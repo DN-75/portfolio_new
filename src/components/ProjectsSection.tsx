@@ -8,8 +8,8 @@ const projects: ProjectData[] = [
   {
     id: 2,
     title: "Trinity Showdown Dashboard",
-    description: "A registration and tournament dashboard for the Trinity Showdown e-sports event featuring a live countdown, game categories, and dynamic team listings.",
-    longDescription: "Trinity Showdown Dashboard is a custom-built web application for the Trinity Showdown e-sports tournament. It features a live countdown timer to the event, lists the tournament game categories, and showcases registered teams in real-time.\n\nTo keep operations lightweight, team registration is handled via Google Forms, and registered team data (names and logos) is dynamically fetched from a Google Sheet. The application is built with React, Tailwind CSS, and TypeScript, and is deployed on Vercel.",
+    description: "A registration and tournament dashboard for the Trinity Showdown e-sports event organized by the Rotaract Club of University of Moratuwa, featuring a live countdown, game categories, and dynamic team listings.",
+    longDescription: "Trinity Showdown Dashboard is a custom-built web application for the Trinity Showdown e-sports tournament organized by the Rotaract Club of University of Moratuwa. It features a live countdown timer to the event, lists the tournament game categories, and showcases registered teams in real-time.\n\nTo keep operations lightweight, team registration is handled via Google Forms, and registered team data (names and logos) is dynamically fetched from a Google Sheet. The application is built with React, Tailwind CSS, and TypeScript, and is deployed on Vercel.",
     image: "/projects/project2.png",
     images: ["/projects/project2.png"],
     tags: ["React", "TailwindCSS", "TypeScript", "Google Sheets API"],
@@ -22,6 +22,32 @@ const projects: ProjectData[] = [
       "Seamless integration with Google Forms for registrations",
       "Optimized production build deployed on Vercel"
     ]
+  },
+  {
+    id: 4,
+    title: "ExpertConnect",
+    description: "A full-stack professional consultation booking platform connecting users with verified industry experts.",
+    longDescription: "ExpertConnect is a mentorship and consultation marketplace designed to solve the difficulty of finding trusted professional guidance. It provides a complete workflow for three user types: consultation seekers, professional experts, and administrators.\n\nMy primary contribution focused on designing the database architecture, implementing robust backend API routes, and establishing a secure system architecture. I worked extensively on Supabase authentication, role-based access control, relational data modeling (handling users, bookings, and reviews), and ensuring data integrity during the booking workflows.",
+    image: "/projects/expertconnect-hero.png",
+    images: [
+      "/projects/expertconnect-hero.png",
+      "/projects/expertconnect-contact.png",
+      "/projects/expertconnect-about.png",
+      "/projects/expertconnect-login.png",
+      "/projects/expertconnect-register-step1.png",
+      "/projects/expertconnect-register-step2.png",
+      "/projects/expertconnect-register-step3.png"
+    ],
+    tags: ["Next.js", "Supabase", "PostgreSQL", "TypeScript", "Zod", "Playwright"],
+    githubUrl: "https://github.com/DN-75/Kraken-CA1.git",
+    features: [
+      "Designed and implemented relational database schema using Supabase PostgreSQL",
+      "Built secure backend API routes for booking, payments, and reviews",
+      "Established role-based access control (RBAC) and routing middleware",
+      "Implemented booking validation logic preventing duplicate or invalid reservations",
+      "Created verification workflows for admin approval of experts"
+    ],
+    challenges: "Designing the database architecture required careful planning to maintain consistency between user identities, professional profiles, and availability slots. The booking system was a particular challenge, as it required robust server-side validation to lock time slots and prevent double bookings while integrating with payment states."
   },
   {
     id: 3,

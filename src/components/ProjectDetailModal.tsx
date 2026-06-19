@@ -11,8 +11,8 @@ export interface ProjectData {
   images: string[];
   videoUrl?: string;
   tags: string[];
-  demoUrl: string;
-  githubUrl: string;
+  demoUrl?: string;
+  githubUrl?: string;
   features: string[];
   challenges?: string;
 }
@@ -46,7 +46,7 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
           <h2 className="text-2xl font-bold text-foreground">{project.title}</h2>
           <button 
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-secondary/80 text-muted-foreground hover:text-foreground transition-colors"
+            className="p-2 rounded-full hover:bg-secondary/80 cursor-pointer text-muted-foreground hover:text-foreground transition-colors"
             aria-label="Close modal"
           >
             <X size={24} />
@@ -146,24 +146,28 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
               <div className="bg-secondary/30 p-6 rounded-md border border-border">
                 <h3 className="text-lg font-bold mb-4">Links</h3>
                 <div className="space-y-3">
-                  <a 
-                    href={project.demoUrl} 
-                    target="_blank" 
-                    rel="noreferrer"
-                    className="flex items-center justify-between w-full p-3 rounded bg-primary text-primary-foreground hover:bg-[#333333] transition-colors"
-                  >
-                    <span className="font-medium">Live Demo</span>
-                    <ExternalLink size={18} />
-                  </a>
-                  <a 
-                    href={project.githubUrl} 
-                    target="_blank" 
-                    rel="noreferrer"
-                    className="flex items-center justify-between w-full p-3 rounded border border-border bg-card text-foreground hover:bg-secondary/50 transition-colors"
-                  >
-                    <span className="font-medium">Source Code</span>
-                    <Github size={18} />
-                  </a>
+                  {project.demoUrl && (
+                    <a 
+                      href={project.demoUrl} 
+                      target="_blank" 
+                      rel="noreferrer"
+                      className="flex items-center justify-between w-full p-3 rounded bg-primary text-primary-foreground hover:bg-[#333333] transition-colors"
+                    >
+                      <span className="font-medium">Live Demo</span>
+                      <ExternalLink size={18} />
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a 
+                      href={project.githubUrl} 
+                      target="_blank" 
+                      rel="noreferrer"
+                      className="flex items-center justify-between w-full p-3 rounded border border-border bg-card text-foreground hover:bg-secondary/50 transition-colors"
+                    >
+                      <span className="font-medium">Source Code</span>
+                      <Github size={18} />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

@@ -19,16 +19,17 @@ export const Navbar = () => {
             <nav
                 className={cn(
                     "fixed top-0 w-full z-50 transition-all duration-300",
-                    "py-5 bg-background border-b-2 border-border"
+                    "py-2 bg-background border-b-2 border-border"
                 )}
             >
                 <div className="container flex items-center justify-between">
                     <div className="flex items-center gap-8">
-                        <a
-                            className="text-xl font-bold text-foreground tracking-tighter uppercase"
-                            href="#hero"
-                        >
-                            DN PORTFOLIO
+                        <a href="#hero" className="flex items-center">
+                            <img 
+                                src="/logo.png" 
+                                alt="DN Logo" 
+                                className="h-[60px] object-contain mix-blend-multiply"
+                            />
                         </a>
 
                         {/* desktop nav */}
