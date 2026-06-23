@@ -1,6 +1,7 @@
 import {cn} from "../lib/utils";
 import {Menu, X} from "lucide-react";
 import {useState} from "react";
+import cvFile from "../assets/CV.pdf";
 
 const navItems = [
     {name: "Home", href: "#hero"},
@@ -47,7 +48,7 @@ export const Navbar = () => {
                     </div>
 
                     <div className="hidden md:block">
-                        <a href="/CV.pdf" download className="bg-foreground text-background font-bold uppercase text-xs tracking-widest py-3 px-6 rounded-full hover:bg-background hover:text-foreground neo-border transition-colors">
+                        <a href={cvFile} download="Dineth_Nimsara_CV.pdf" className="bg-foreground text-background font-bold uppercase text-xs tracking-widest py-3 px-6 rounded-full hover:bg-background hover:text-foreground neo-border transition-colors">
                             Resume
                         </a>
                     </div>
@@ -77,7 +78,7 @@ export const Navbar = () => {
                                 {item.name}
                             </a>
                         ))}
-                        <a href="/CV.pdf" download className="mt-8 text-lg font-bold uppercase tracking-widest neo-border px-8 py-3 bg-foreground text-background hover:bg-background hover:text-foreground transition-colors inline-block w-max mx-auto">
+                        <a href={cvFile} download="Dineth_Nimsara_CV.pdf" className="mt-8 text-lg font-bold uppercase tracking-widest neo-border px-8 py-3 bg-foreground text-background hover:bg-background hover:text-foreground transition-colors inline-block w-max mx-auto">
                             Download Resume
                         </a>
                     </div>

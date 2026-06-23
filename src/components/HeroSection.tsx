@@ -1,4 +1,5 @@
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import cvFile from "../assets/CV.pdf";
 
 export default function HeroSection() {
     const revealRef = useScrollReveal();
@@ -40,7 +41,7 @@ export default function HeroSection() {
                             <a href="#projects" className="bg-foreground text-background font-bold uppercase text-xs md:text-sm tracking-widest py-4 px-8 border-2 border-foreground hover:bg-background hover:text-foreground transition-colors">
                                 VIEW MY PROJECTS
                             </a>
-                            <a href="/CV.pdf" download className="bg-transparent text-foreground font-bold uppercase text-xs md:text-sm tracking-widest py-4 px-8 border-2 border-foreground hover:bg-foreground hover:text-background transition-colors">
+                            <a href={cvFile} download="Dineth_Nimsara_CV.pdf" className="bg-transparent text-foreground font-bold uppercase text-xs md:text-sm tracking-widest py-4 px-8 border-2 border-foreground hover:bg-foreground hover:text-background transition-colors">
                                 DOWNLOAD RESUME
                             </a>
                         </div>
