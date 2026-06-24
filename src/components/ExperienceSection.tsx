@@ -2,6 +2,15 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const experiences = [
     {
+        id: 4,
+        role: "WEB DEVELOPER (PART-TIME INTERN)",
+        company: "PALXI",
+        period: "2026 - PRESENT",
+        bullets: [
+            "Working as a web developer in Palxi as a part-time intern."
+        ]
+    },
+    {
         id: 1,
         role: "WEB DEVELOPER",
         company: "MORA SPIRIT CLUB",
