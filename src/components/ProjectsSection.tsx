@@ -6,6 +6,53 @@ import { Github, ExternalLink } from "lucide-react";
 
 const projects: ProjectData[] = [
   {
+    id: 6,
+    title: "SLIoT Challenge 2027 Platform",
+    description:
+      "The official launch site and full-lifecycle competition platform for Sri Lanka’s national IoT challenge, unifying a Three.js & GSAP showcase with team registration, submission portals, and an organizer admin suite.",
+    longDescription:
+      "SLIoT Challenge 2027 is the official web platform for Sri Lanka’s national IoT competition, organized by the Department of Computer Science & Engineering at the University of Moratuwa alongside SLT-MOBITEL and IESL. It brings the public launch experience, multi-step team registration, versioned proposal and prototype portals, and organizer operations into one cohesive system.\n\nAs Web Team Lead, I led the platform architecture and built the entire backend using Next.js, TypeScript, SQLite, Drizzle ORM, and Zod. The system pairs an interactive Three.js and GSAP frontend with a stage-aware team portal, direct Google Drive PDF filing, YouTube prototype validation, an organizer dashboard with role-based access control and Google Sheets exports, a reliable transactional email outbox built with React Email, and automated encrypted backups.",
+    image: "/projects/sliot-hero.png",
+    imagePosition: "top",
+    images: [
+      "/projects/sliot-hero.png",
+      "/projects/sliot-island-map.png",
+      "/projects/sliot-register.png",
+      "/projects/sliot-timeline.png",
+      "/projects/sliot-footer.png"
+    ],
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "SQLite",
+      "Drizzle ORM",
+      "Three.js",
+      "GSAP",
+      "TanStack Table",
+      "Zod",
+      "React Email",
+      "Nodemailer",
+      "Google Drive API",
+      "Google Sheets API",
+      "Cloudflare Turnstile",
+      "Cloudflare R2",
+      "PM2",
+      "Nginx",
+      "GitHub Actions"
+    ],
+    demoUrl: "https://sliot.cse.mrt.ac.lk",
+    features: [
+      "Dynamic launch site with an interactive Three.js nebula & WebGL hero, GSAP scroll-driven island map and timeline, and live database-synced round countdowns",
+      "4-step team registration wizard with category-specific member rules, Cloudflare Turnstile protection, duplicate prevention, and instant team code issuance",
+      "Time-gated team portal supporting progress tracking, upload-progress PDF proposal submissions filed directly to Google Drive, and verified YouTube prototype links",
+      "Role-based organizer & super-admin dashboard featuring TanStack Table search/filtering, team editing with conflict checks, CSV/Google Sheets exports, and an audit log",
+      "Two-step shortlisting and finalist publishing workflows with automatic email outbox retries via React Email and Nodemailer",
+      "Automated production deployment on a university Ubuntu VPS using PM2, nginx, continuous SQLite replication, and encrypted Cloudflare R2 backups"
+    ],
+    challenges:
+      "A major engineering challenge was ensuring data consistency and safe concurrency across registration, PDF uploads, and multi-stage judging without sacrificing simplicity. Enforcing database-wide uniqueness during simultaneous team edits, streaming large PDF uploads with progress tracking and post-upload deadline re-checks to Google Drive, and guarding shortlist and finalist publishing inside atomic transactions with single-send email tracking prevented duplicate notifications, version collisions, and accidental mid-round changes."
+  },
+  {
     id: 5,
     title: "MoraSpirit Certificate & Verification System",
     description:
@@ -207,7 +254,7 @@ export default function ProjectsSection() {
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2 mt-6">
-                      {project.tags.map((tag, tagIdx) => (
+                      {project.tags.slice(0, 6).map((tag, tagIdx) => (
                         <span
                           key={tagIdx}
                           className="px-3 py-1 bg-foreground text-background font-bold text-[10px] md:text-xs tracking-wider uppercase border border-foreground"
@@ -215,6 +262,11 @@ export default function ProjectsSection() {
                           {tag.toUpperCase()}
                         </span>
                       ))}
+                      {project.tags.length > 6 && (
+                        <span className="px-3 py-1 bg-secondary text-foreground font-bold text-[10px] md:text-xs tracking-wider uppercase border border-foreground">
+                          +{project.tags.length - 6} MORE
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
