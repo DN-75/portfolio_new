@@ -6,6 +6,35 @@ import { Github, ExternalLink } from "lucide-react";
 
 const projects: ProjectData[] = [
   {
+    id: 5,
+    title: "MoraSpirit Certificate & Verification System",
+    description:
+      "A split-architecture platform for issuing verifiable one-page PDF service letters with embedded QR codes, pairing an authenticated admin portal with a separate public verification app.",
+    longDescription:
+      "MoraSpirit needed a tamper-resistant way to issue official Certificate of Employment service letters to volunteers while letting anyone confirm a letter's authenticity in seconds. Because printed letters are easy to forge and formatting dozens of letters manually is error-prone, this system embeds a unique QR code into every generated PDF that links to live database records—showing whether a certificate is active or revoked without exposing private letter contents.\n\nBuilt as a Turborepo monorepo with Next.js, TypeScript, Prisma, and MySQL, the platform separates into two independent apps sharing one database schema, Handlebars template engine, and Zod validation layer. The admin portal runs in Docker on a VPS with Auth.js authentication, Excel/CSV bulk imports, headless Chromium PDF rendering via Puppeteer, and Inngest background jobs for bulk ZIP exports. The lightweight public verification app deploys separately on Vercel with read-only database access and Upstash Redis rate limiting.",
+    image: "/projects/moraspirit-home.png",
+    imagePosition: "left",
+    images: [
+      "/projects/moraspirit-home.png",
+      "/projects/moraspirit-certificates.png",
+      "/projects/moraspirit-issue.png",
+      "/projects/moraspirit-bulk-import.png",
+      "/projects/moraspirit-templates.png"
+    ],
+    tags: ["Next.js", "TypeScript", "Prisma", "MySQL", "Puppeteer", "Inngest"],
+    githubUrl: "https://github.com/moraspirit/Service-Letter-Generator",
+    features: [
+      "Split-app Turborepo architecture separating the internal admin portal from the public verification site while sharing templates, validation, and UI components",
+      "Versioned Handlebars letter templates with dynamic Zod-validated forms, automated pronoun/date formatting, and per-letter layout spacing controls",
+      "Secure Puppeteer & pdf-lib PDF pipeline that renders self-contained letters offline and enforces a strict one-page layout before issuance",
+      "Complete certificate lifecycle management (issue, edit, revoke, restore) backed by an automatic audit history log",
+      "Bulk Excel and CSV spreadsheet importer with duplicate detection, inline row error fixing, and background-processed ZIP exports via Inngest",
+      "Fast public QR verification portal with read-only database permissions and Upstash Redis rate limiting"
+    ],
+    challenges:
+      "A key architectural challenge was keeping public verification fast and tamper-proof even if the PDF-generating server goes down, without risking accidental layout drift or over-privileged database access. Deploying the admin portal (Docker on a VPS) and the public verifier (Vercel) independently over a shared MySQL database with separate read-write and read-only credentials removed runtime coupling, while a single shared Handlebars renderer and automated page-bounds checks with Puppeteer and pdf-lib ensure every letter fits cleanly on one page before it is issued."
+  },
+  {
     id: 2,
     title: "Trinity Showdown Dashboard",
     description: "A registration and tournament dashboard for the Trinity Showdown e-sports event organized by the Rotaract Club of University of Moratuwa, featuring a live countdown, game categories, and dynamic team listings.",
@@ -109,117 +138,85 @@ export default function ProjectsSection() {
             return (
               <div
                 key={project.id}
-                className={`relative w-full border-[3px] border-foreground bg-background neo-shadow group cursor-pointer transition-all duration-300 hover:rotate-0 hover:translate-x-[6px] hover:translate-y-[6px] hover:shadow-none ${rotationClass}`}
+                role="button"
+                tabIndex={0}
+                aria-label={`View details for ${project.title}`}
+                className={`relative w-full border-[3px] border-foreground bg-background neo-shadow group cursor-pointer transition-all duration-300 hover:rotate-0 hover:translate-x-[6px] hover:translate-y-[6px] hover:shadow-none focus-visible:outline-2 focus-visible:outline-foreground focus-visible:outline-offset-4 ${rotationClass}`}
                 onClick={() => setSelectedProject(project)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedProject(project);
+                  }
+                }}
               >
                 <div className="grid grid-cols-1 lg:grid-cols-2">
-                  {isImageLeft ? (
-                    <>
-                      {/* Image Left */}
-                      <div className="w-full h-64 lg:h-auto min-h-[260px] lg:min-h-[380px] bg-foreground relative overflow-hidden">
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-500"
-                        />
-                      </div>
-                      {/* Text Right */}
-                      <div className="p-6 md:p-10 flex flex-col justify-between border-t-[3px] lg:border-t-0 lg:border-l-[3px] border-foreground bg-background">
-                        <div className="space-y-4">
-                          <div className="flex items-center justify-between gap-4 flex-wrap">
-                            <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-foreground">
-                              {project.title}
-                            </h3>
-                            <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                              {project.githubUrl && (
-                                <a 
-                                  href={project.githubUrl} 
-                                  target="_blank" 
-                                  rel="noopener noreferrer" 
-                                  className="w-8 h-8 border-2 border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200"
-                                >
-                                  <Github size={16} className="text-foreground" />
-                                </a>
-                              )}
-                              {project.demoUrl && (
-                                <a 
-                                  href={project.demoUrl} 
-                                  target="_blank" 
-                                  rel="noopener noreferrer" 
-                                  className="w-8 h-8 border-2 border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200"
-                                >
-                                  <ExternalLink size={16} className="text-foreground" />
-                                </a>
-                              )}
-                            </div>
-                          </div>
-                          <p className="text-foreground/85 font-medium text-sm md:text-base leading-relaxed">
-                            {project.description}
-                          </p>
-                        </div>
-                        <div className="flex flex-wrap gap-2 mt-6">
-                          {project.tags.map((tag, tagIdx) => (
-                            <span key={tagIdx} className="px-3 py-1 bg-foreground text-background font-bold text-[10px] md:text-xs tracking-wider uppercase border border-foreground">
-                              {tag.toUpperCase()}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      {/* Text Left */}
-                      <div className="p-6 md:p-10 flex flex-col justify-between order-2 lg:order-1 border-t-[3px] lg:border-t-0 lg:border-r-[3px] border-foreground bg-background">
-                        <div className="space-y-4">
-                          <div className="flex items-center justify-between gap-4 flex-wrap">
-                            <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-foreground">
-                              {project.title}
-                            </h3>
-                            <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                              {project.githubUrl && (
-                                <a 
-                                  href={project.githubUrl} 
-                                  target="_blank" 
-                                  rel="noopener noreferrer" 
-                                  className="w-8 h-8 border-2 border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200"
-                                >
-                                  <Github size={16} className="text-foreground" />
-                                </a>
-                              )}
-                              {project.demoUrl && (
-                                <a 
-                                  href={project.demoUrl} 
-                                  target="_blank" 
-                                  rel="noopener noreferrer" 
-                                  className="w-8 h-8 border-2 border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200"
-                                >
-                                  <ExternalLink size={16} className="text-foreground" />
-                                </a>
-                              )}
-                            </div>
-                          </div>
-                          <p className="text-foreground/85 font-medium text-sm md:text-base leading-relaxed">
-                            {project.description}
-                          </p>
-                        </div>
-                        <div className="flex flex-wrap gap-2 mt-6">
-                          {project.tags.map((tag, tagIdx) => (
-                            <span key={tagIdx} className="px-3 py-1 bg-foreground text-background font-bold text-[10px] md:text-xs tracking-wider uppercase border border-foreground">
-                              {tag.toUpperCase()}
-                            </span>
-                          ))}
+                  {/* Project Cover Image */}
+                  <div
+                    className={`w-full h-64 lg:h-auto min-h-[260px] lg:min-h-[380px] bg-foreground relative overflow-hidden order-1 ${
+                      isImageLeft ? "lg:order-1" : "lg:order-2"
+                    }`}
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className={`w-full h-full object-cover ${
+                        project.imagePosition === "left" ? "object-left" : "object-top"
+                      } grayscale contrast-110 group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-500`}
+                    />
+                  </div>
+
+                  {/* Project Text Content */}
+                  <div
+                    className={`p-6 md:p-10 flex flex-col justify-between border-t-[3px] lg:border-t-0 border-foreground bg-background order-2 ${
+                      isImageLeft ? "lg:order-2 lg:border-l-[3px]" : "lg:order-1 lg:border-r-[3px]"
+                    }`}
+                  >
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between gap-4 flex-wrap">
+                        <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-foreground">
+                          {project.title}
+                        </h3>
+                        <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                          {project.githubUrl && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${project.title} source code on GitHub`}
+                              className="w-8 h-8 border-2 border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200"
+                            >
+                              <Github size={16} className="text-foreground" />
+                            </a>
+                          )}
+                          {project.demoUrl && (
+                            <a
+                              href={project.demoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${project.title} live demo`}
+                              className="w-8 h-8 border-2 border-foreground bg-white flex items-center justify-center neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200"
+                            >
+                              <ExternalLink size={16} className="text-foreground" />
+                            </a>
+                          )}
                         </div>
                       </div>
-                      {/* Image Right */}
-                      <div className="w-full h-64 lg:h-auto min-h-[260px] lg:min-h-[380px] bg-foreground order-1 lg:order-2 relative overflow-hidden">
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-500"
-                        />
-                      </div>
-                    </>
-                  )}
+                      <p className="text-foreground/85 font-medium text-sm md:text-base leading-relaxed">
+                        {project.description}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2 mt-6">
+                      {project.tags.map((tag, tagIdx) => (
+                        <span
+                          key={tagIdx}
+                          className="px-3 py-1 bg-foreground text-background font-bold text-[10px] md:text-xs tracking-wider uppercase border border-foreground"
+                        >
+                          {tag.toUpperCase()}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             );
@@ -227,9 +224,10 @@ export default function ProjectsSection() {
         </div>
       </div>
 
-      <ProjectDetailModal 
-        project={selectedProject} 
-        onClose={() => setSelectedProject(null)} 
+      <ProjectDetailModal
+        key={selectedProject?.id ?? "closed"}
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
       />
     </section>
   );

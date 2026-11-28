@@ -1,5 +1,5 @@
 import { X, ExternalLink, Github, ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
 
 export interface ProjectData {
@@ -8,6 +8,7 @@ export interface ProjectData {
   description: string;
   longDescription: string;
   image: string;
+  imagePosition?: "left" | "top";
   images: string[];
   videoUrl?: string;
   tags: string[];
@@ -22,9 +23,45 @@ interface ProjectDetailModalProps {
   onClose: () => void;
 }
 
+function renderFormattedText(text: string) {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, index) => {
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code
+          key={index}
+          className="font-mono text-[0.86em] px-1.5 py-0.5 bg-secondary text-foreground border border-foreground/25"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={index}>{part}</span>;
+  });
+}
+
 export default function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps) {
   useBodyScrollLock(!!project);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const imageCount = project?.images.length ?? 0;
+
+  useEffect(() => {
+    if (!project) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      } else if (event.key === "ArrowLeft" && imageCount > 1 && !project.videoUrl) {
+        setCurrentImageIndex((prev) => (prev - 1 + imageCount) % imageCount);
+      } else if (event.key === "ArrowRight" && imageCount > 1 && !project.videoUrl) {
+        setCurrentImageIndex((prev) => (prev + 1) % imageCount);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [project, imageCount, onClose]);
 
   if (!project) return null;
 
@@ -36,141 +73,187 @@ export default function ProjectDetailModal({ project, onClose }: ProjectDetailMo
     setCurrentImageIndex((prev) => (prev - 1 + project.images.length) % project.images.length);
   };
 
+  const hasLinks = Boolean(project.demoUrl || project.githubUrl);
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm" onClick={onClose}>
-      <div 
-        className="bg-background/90 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-lg shadow-2xl relative flex flex-col"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-[2px]"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-modal-title"
+        className="bg-background w-full max-w-4xl max-h-[90vh] overflow-y-auto border-[3px] border-foreground neo-shadow relative flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 bg-background backdrop-blur-md border-b border-border p-4 flex justify-between items-center z-10">
-          <h2 className="text-2xl font-bold text-foreground">{project.title}</h2>
-          <button 
+        <div className="sticky top-0 bg-background border-b-[3px] border-foreground px-5 py-4 md:px-6 flex justify-between items-center gap-4 z-10">
+          <h2
+            id="project-modal-title"
+            className="text-xl md:text-2xl font-black uppercase tracking-tight text-foreground"
+          >
+            {project.title}
+          </h2>
+          <button
+            type="button"
             onClick={onClose}
-            className="p-2 rounded-full hover:bg-secondary/80 cursor-pointer text-muted-foreground hover:text-foreground transition-colors"
+            className="w-9 h-9 shrink-0 border-2 border-foreground bg-card flex items-center justify-center neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200 cursor-pointer text-foreground focus-visible:outline-2 focus-visible:outline-foreground focus-visible:outline-offset-2"
             aria-label="Close modal"
           >
-            <X size={24} />
+            <X size={20} />
           </button>
         </div>
 
-        <div className="p-6 md:p-8 space-y-12">
+        <div className="p-5 md:p-8 space-y-8">
           {/* Media Section */}
           <div className="space-y-4">
             {project.videoUrl ? (
-              <div className="aspect-video w-full rounded-md overflow-hidden bg-background border border-border">
-                <iframe 
-                  src={project.videoUrl} 
+              <div className="aspect-video w-full overflow-hidden bg-card border-[3px] border-foreground">
+                <iframe
+                  src={project.videoUrl}
                   title={`${project.title} Demo`}
                   className="w-full h-full"
                   allowFullScreen
-                ></iframe>
+                />
               </div>
             ) : (
               project.images.length > 0 && (
-                <div className="relative aspect-video w-full rounded-md overflow-hidden bg-background border border-border group">
-                  <img 
-                    src={project.images[currentImageIndex]} 
-                    alt={`${project.title} screenshot ${currentImageIndex + 1}`} 
-                    className="w-full h-full object-cover"
-                  />
-                  
+                <div className="space-y-3">
+                  <div className="relative aspect-video w-full overflow-hidden bg-white border-[3px] border-foreground">
+                    <img
+                      src={project.images[currentImageIndex]}
+                      alt={`${project.title} screenshot ${currentImageIndex + 1} of ${project.images.length}`}
+                      className="w-full h-full object-contain"
+                    />
+
+                    {project.images.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={prevImage}
+                          aria-label="Previous screenshot"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 border-2 border-foreground bg-card/95 text-foreground flex items-center justify-center neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-foreground focus-visible:outline-offset-2"
+                        >
+                          <ChevronLeft size={18} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={nextImage}
+                          aria-label="Next screenshot"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 border-2 border-foreground bg-card/95 text-foreground flex items-center justify-center neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-foreground focus-visible:outline-offset-2"
+                        >
+                          <ChevronRight size={18} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
                   {project.images.length > 1 && (
-                    <>
-                      <button 
-                        onClick={prevImage}
-                        className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-black/80"
-                      >
-                        <ChevronLeft size={20} />
-                      </button>
-                      <button 
-                        onClick={nextImage}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-black/80"
-                      >
-                        <ChevronRight size={20} />
-                      </button>
-                      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-2">
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-2" role="tablist" aria-label="Screenshot selection">
                         {project.images.map((_, idx) => (
-                          <div 
-                            key={idx} 
-                            className={`w-2 h-2 rounded-full ${idx === currentImageIndex ? 'bg-white' : 'bg-white/50'}`}
+                          <button
+                            key={idx}
+                            type="button"
+                            role="tab"
+                            aria-selected={idx === currentImageIndex}
+                            aria-label={`View screenshot ${idx + 1}`}
+                            onClick={() => setCurrentImageIndex(idx)}
+                            className={`h-2.5 transition-all cursor-pointer border border-foreground ${
+                              idx === currentImageIndex
+                                ? "w-7 bg-foreground"
+                                : "w-2.5 bg-card hover:bg-secondary"
+                            }`}
                           />
                         ))}
                       </div>
-                    </>
+                      <span className="font-mono text-xs font-bold tabular-nums text-foreground/80">
+                        {currentImageIndex + 1} / {project.images.length}
+                      </span>
+                    </div>
                   )}
                 </div>
               )
             )}
-            
+
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag, idx) => (
-                <span key={idx} className="px-3 py-1 text-xs font-medium rounded-full bg-secondary text-secondary-foreground border border-border">
+                <span
+                  key={idx}
+                  className="px-3 py-1 bg-foreground text-background font-bold text-xs tracking-wider uppercase border border-foreground"
+                >
                   {tag}
                 </span>
               ))}
             </div>
           </div>
 
-          {/* Description & Links */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="md:col-span-2 space-y-6">
-              <div>
-                <h3 className="text-xl font-bold mb-3 border-b border-border pb-2">Overview</h3>
-                <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
-                  {project.longDescription}
-                </p>
-              </div>
-
-              {project.features && project.features.length > 0 && (
-                <div>
-                  <h3 className="text-xl font-bold mb-3 border-b border-border pb-2">Key Features</h3>
-                  <ul className="list-disc list-outside text-muted-foreground space-y-2">
-                    {project.features.map((feature, idx) => (
-                      <li key={idx}>{feature}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {project.challenges && (
-                <div>
-                  <h3 className="text-xl font-bold mb-3 border-b border-border pb-2">Challenges & Learnings</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {project.challenges}
-                  </p>
-                </div>
-              )}
+          {/* Overview, Features, Challenges & Links */}
+          <div className={`grid grid-cols-1 ${hasLinks ? "md:grid-cols-3" : ""} gap-8 items-start`}>
+            <div className={hasLinks ? "md:col-span-2 md:order-1" : ""}>
+              <h3 className="text-lg font-black uppercase tracking-tight mb-3 border-b-2 border-foreground pb-2 text-foreground">
+                Overview
+              </h3>
+              <p className="text-foreground/85 text-sm md:text-base leading-relaxed whitespace-pre-wrap">
+                {renderFormattedText(project.longDescription)}
+              </p>
             </div>
 
-            <div className="space-y-6">
-              <div className="bg-secondary/30 p-6 rounded-md border border-border">
-                <h3 className="text-lg font-bold mb-4">Links</h3>
+            {project.features && project.features.length > 0 && (
+              <div className={hasLinks ? "md:col-span-3 md:order-3" : ""}>
+                <h3 className="text-lg font-black uppercase tracking-tight mb-3 border-b-2 border-foreground pb-2 text-foreground">
+                  Key Features
+                </h3>
+                <ul className="list-disc pl-5 text-foreground/85 text-sm md:text-base space-y-2.5 leading-relaxed">
+                  {project.features.map((feature, idx) => (
+                    <li key={idx}>{renderFormattedText(feature)}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {project.challenges && (
+              <div className={hasLinks ? "md:col-span-3 md:order-4" : ""}>
+                <h3 className="text-lg font-black uppercase tracking-tight mb-3 border-b-2 border-foreground pb-2 text-foreground">
+                  Challenges & Learnings
+                </h3>
+                <p className="text-foreground/85 text-sm md:text-base leading-relaxed">
+                  {renderFormattedText(project.challenges)}
+                </p>
+              </div>
+            )}
+
+            {hasLinks && (
+              <div className="bg-card p-5 border-2 border-foreground neo-shadow-sm md:order-2">
+                <h3 className="text-base font-black uppercase tracking-tight mb-4 text-foreground">
+                  Links
+                </h3>
                 <div className="space-y-3">
                   {project.demoUrl && (
-                    <a 
-                      href={project.demoUrl} 
-                      target="_blank" 
-                      rel="noreferrer"
-                      className="flex items-center justify-between w-full p-3 rounded bg-primary text-primary-foreground hover:bg-[#333333] transition-colors"
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between w-full px-4 py-3 border-2 border-foreground bg-foreground text-background font-bold text-sm uppercase tracking-wide neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200"
                     >
-                      <span className="font-medium">Live Demo</span>
-                      <ExternalLink size={18} />
+                      <span>Live Demo</span>
+                      <ExternalLink size={16} />
                     </a>
                   )}
                   {project.githubUrl && (
-                    <a 
-                      href={project.githubUrl} 
-                      target="_blank" 
-                      rel="noreferrer"
-                      className="flex items-center justify-between w-full p-3 rounded border border-border bg-card text-foreground hover:bg-secondary/50 transition-colors"
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between w-full px-4 py-3 border-2 border-foreground bg-background text-foreground font-bold text-sm uppercase tracking-wide neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-200"
                     >
-                      <span className="font-medium">Source Code</span>
-                      <Github size={18} />
+                      <span>Source Code</span>
+                      <Github size={16} />
                     </a>
                   )}
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
