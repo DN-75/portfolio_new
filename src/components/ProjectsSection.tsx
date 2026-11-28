@@ -82,6 +82,48 @@ const projects: ProjectData[] = [
       "A key architectural challenge was keeping public verification fast and tamper-proof even if the PDF-generating server goes down, without risking accidental layout drift or over-privileged database access. Deploying the admin portal (Docker on a VPS) and the public verifier (Vercel) independently over a shared MySQL database with separate read-write and read-only credentials removed runtime coupling, while a single shared Handlebars renderer and automated page-bounds checks with Puppeteer and pdf-lib ensure every letter fits cleanly on one page before it is issued."
   },
   {
+    id: 7,
+    title: "SpiritX 2.0 Platform",
+    description:
+      "An inter-university sports-innovation hackathon platform built for MoraSpirit 360 and the University of Moratuwa, combining an interactive 3D showcase, team registration, submission portals, and an organizer dashboard.",
+    longDescription:
+      "SpiritX 2.0 is a nationwide inter-university sports-innovation hackathon platform built for MoraSpirit 360 and the University of Moratuwa. It replaces disconnected static pages and generic forms with a cohesive event showcase, bot-protected team registration, private team-code submission portals for proposals and prototypes, and an organizer operations console.\n\nAs Technical Team Lead, I built the React and TypeScript frontend UI/UX, connected the participant and admin interfaces to the FastAPI, MySQL, and Redis backend, and owned backend deployment using Docker, Nginx, and GitHub Actions. Throughout the competition, I also monitored live operations and rolled out stage-by-stage updates for registration, proposal rounds, templates, and announcements.",
+    image: "/projects/spiritx-hero.png",
+    imagePosition: "top",
+    images: [
+      "/projects/spiritx-hero.png",
+      "/projects/spiritx-timeline.png",
+      "/projects/spiritx-register-cta.png",
+      "/projects/spiritx-register-wizard.png"
+    ],
+    tags: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Three.js",
+      "Motion",
+      "FastAPI",
+      "MySQL",
+      "Redis",
+      "Google Drive API",
+      "Cloudflare Turnstile",
+      "Docker",
+      "Nginx",
+      "GitHub Actions",
+      "Vercel"
+    ],
+    demoUrl: "https://spiritx.moraspirit.com",
+    features: [
+      "Led frontend architecture and UI/UX across the 3D Three.js & Motion event showcase, scroll-pinned timeline, gallery, and matching organizer dashboard",
+      "Built and connected the 4-step team registration wizard and private team-code submission portal to FastAPI endpoints with Cloudflare Turnstile and server-mapped field validation",
+      "Integrated multi-round proposal PDF uploads (validated and stored in Google Drive) alongside GitHub and YouTube prototype submissions and email confirmations",
+      "Containerized and deployed the FastAPI, Nginx, and Redis backend stack to a Linux VPS via GitHub Actions multi-architecture builds with automated health-check rollbacks",
+      "Managed live competition operations throughout the event—monitoring email/submission health and shipping timeline, template, and portal updates across rounds"
+    ],
+    challenges:
+      "Coordinating a split deployment—hosting the media-rich React SPA on Vercel while running the FastAPI, Nginx, and Redis backend in Docker on a resource-constrained VPS—required preserving strict security, real-IP rate limiting behind Cloudflare, and 52 MB PDF upload limits without cross-origin friction. Pairing native multi-platform Docker builds and automated rollback checks in GitHub Actions with progressive 3D/video fallbacks on mobile kept deployments reliable and the user experience smooth under live hackathon traffic."
+  },
+  {
     id: 2,
     title: "Trinity Showdown Dashboard",
     description: "A registration and tournament dashboard for the Trinity Showdown e-sports event organized by the Rotaract Club of University of Moratuwa, featuring a live countdown, game categories, and dynamic team listings.",
