@@ -247,6 +247,46 @@ const projects: ProjectData[] = [
       "Enforcing strict logistics invariants in MySQL stored procedures and triggers alongside connection pooling required careful transaction design. Avoiding implicit commits inside multi-trip capacity loops, locking parent fleet and crew records in a fixed order to prevent deadlocks, resetting pooled session context cleanly, and separating Docker build-time dependencies from runtime secrets kept concurrent bookings, audit logs, and automated deployments reliable."
   },
   {
+    id: 11,
+    title: "CSE Hit The Grounds",
+    description:
+      "The official website for the Computer Science and Engineering department’s annual cricket tournament, bringing together company team registration, scorer and administrator tools, and a live public tournament centre.",
+    longDescription:
+      "CSE Hit The Grounds is the annual cricket tournament of the University of Moratuwa’s Department of Computer Science and Engineering, bringing university and industry teams together. Its website handles company registration, team rosters and match scoring in one place, avoiding scattered spreadsheets and emails, while spectators follow fixtures, standings, the knockout bracket and player leaderboards.\n\nThis was my first PHP project, built as part of a team of 12 using Laravel, Livewire, Blade, Tailwind CSS and Three.js. I worked on the UI and UX, moved repeated markup into reusable Blade components that receive data from each view, and built an interactive 3D scene that adapts to the visitor’s device and motion preferences.",
+    image: "/projects/hit-the-grounds-home.png",
+    imagePosition: "left",
+    images: [
+      "/projects/hit-the-grounds-home.png",
+      "/projects/hit-the-grounds-bracket.png",
+      "/projects/hit-the-grounds-awards-trophies.png",
+      "/projects/hit-the-grounds-awards-players.png"
+    ],
+    tags: [
+      "Laravel",
+      "PHP",
+      "Three.js",
+      "Blade",
+      "Livewire",
+      "Tailwind CSS",
+      "daisyUI",
+      "GSAP",
+      "SQLite",
+      "WebGL",
+      "Cloudflare Turnstile"
+    ],
+    demoUrl: "https://htg.cse.uom.lk",
+    features: [
+      "Built reusable Blade components that take data from each view, so repeated interface sections can be changed in one place",
+      "Built an interactive Three.js scene and compressed its oversized 3D models, making a real difference to how quickly the page felt",
+      "Added off-screen animation pausing, reduced-motion support and a flat fallback for devices that cannot run WebGL",
+      "Passwordless company portal with emailed one-time codes, Cloudflare Turnstile protection, team rosters, player photos, captain selection and roster locking",
+      "Draft, review and publish scoring workflow that recalculates group standings, net run rate and player leaderboards from published records",
+      "Public tournament centre with fixtures, points tables, knockout bracket and player statistics that refresh when new results are published"
+    ],
+    challenges:
+      "The 3D models I started with were far too large and made the page slow to load, and the scene also had to suit different devices and people. Compressing the models made the page feel noticeably quicker. Pausing the animation off screen, respecting reduced-motion settings and adding a flat fallback taught me to treat performance and accessibility as part of UI work."
+  },
+  {
     id: 2,
     title: "Trinity Showdown Dashboard",
     description: "A registration and tournament dashboard for the Trinity Showdown e-sports event organized by the Rotaract Club of University of Moratuwa, featuring a live countdown, game categories, and dynamic team listings.",
@@ -327,7 +367,8 @@ const projects: ProjectData[] = [
 ];
 
 export default function ProjectsSection() {
-  const revealRef = useScrollReveal();
+  // The card list can be over 10x taller than a phone screen, so any visible pixel must reveal it.
+  const revealRef = useScrollReveal({ threshold: 0 });
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
 
   return (

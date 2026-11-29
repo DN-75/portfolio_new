@@ -42,7 +42,7 @@ Things that span several files:
 - Cards show the first 6 `tags` and a `+N MORE` badge; the modal shows all.
 - `demoUrl` and `githubUrl` are each optional. With neither, the modal drops its links sidebar.
 - The modal is rendered outside the `reveal-init` wrappers. Keep it there: their CSS transform would break its fixed positioning.
-- The whole card list is one reveal target, so check it on short viewports when the list grows.
+- The whole card list is one reveal target and far taller than a phone screen, so this section calls `useScrollReveal({ threshold: 0 })`. A higher threshold leaves the list invisible on phones.
 
 #### Adding or editing a project
 
