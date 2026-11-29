@@ -124,6 +124,46 @@ const projects: ProjectData[] = [
       "Coordinating a split deployment—hosting the media-rich React SPA on Vercel while running the FastAPI, Nginx, and Redis backend in Docker on a resource-constrained VPS—required preserving strict security, real-IP rate limiting behind Cloudflare, and 52 MB PDF upload limits without cross-origin friction. Pairing native multi-platform Docker builds and automated rollback checks in GitHub Actions with progressive 3D/video fallbacks on mobile kept deployments reliable and the user experience smooth under live hackathon traffic."
   },
   {
+    id: 8,
+    title: "M-Society: Operation Shift Breach",
+    description:
+      "An intentionally vulnerable Next.js Capture-The-Flag web application built for a beginner cybersecurity awareness workshop, teaching OSINT password profiling and automated brute-force testing with THC-Hydra.",
+    longDescription:
+      "M-Society: Operation Shift Breach is an educational Capture-The-Flag web platform designed for a two-hour beginner cybersecurity awareness session. Rather than relying on static slides or cloud hosts that block automated security tools, it provides a self-hosted corporate portal where participants practice a complete offensive workflow safely on organizer-owned infrastructure.\n\nParticipants start at a terminal-style mission briefing, analyze a leaked chat artifact for OSINT clues, generate a targeted wordlist, and run automated login attacks against the target portal using THC-Hydra to recover the challenge flag. Built with Next.js, TypeScript, Tailwind CSS, and Three.js WebGL shaders, the app runs database-free on AWS EC2 with PM2 and Nginx—and was stress-tested with k6 to handle 20+ concurrent attackers during the live workshop.",
+    image: "/projects/ctf-briefing-home.png",
+    imagePosition: "left",
+    images: [
+      "/projects/ctf-briefing-home.png",
+      "/projects/ctf-shift-login.png",
+      "/projects/ctf-success-flag.png"
+    ],
+    tags: [
+      "Cybersecurity",
+      "OSINT",
+      "THC-Hydra",
+      "Web Security",
+      "Next.js",
+      "TypeScript",
+      "k6",
+      "Tailwind CSS",
+      "Three.js",
+      "WebGL",
+      "AWS EC2",
+      "PM2",
+      "Nginx"
+    ],
+    githubUrl: "https://github.com/DN-75/25-batch-ctf.git",
+    features: [
+      "Terminal-style mission briefing with downloadable leaked WhatsApp chat artifact for beginner OSINT clue gathering",
+      "Full-viewport Three.js WebGL dot-matrix login portal deliberately omitting rate limits and CAPTCHA for hands-on brute-force training",
+      "Multi-format authentication API supporting JSON and form-encoded payloads so browser logins and THC-Hydra CLI attacks hit the exact same code path",
+      "Server-side cookie-gated post-exploit dashboard featuring one-click flag copying and security remediation takeaways",
+      "Ramping k6 load-testing suite simulating 20 concurrent brute-force attackers to validate AWS EC2, PM2, and Nginx stability before the session"
+    ],
+    challenges:
+      "Supporting live workshop attacks from 20+ participants simultaneously required bypassing both cloud bot-filtering and tool-level HTTP quirks. Hosting on AWS EC2 behind Nginx avoided automatic cloud throttling, while returning structured HTTP 200 failure responses instead of HTTP 401 prevented THC-Hydra from misidentifying form authentication as Basic Auth and aborting mid-attack—verified beforehand using a custom k6 load test under p95 latency and error-rate budgets."
+  },
+  {
     id: 2,
     title: "Trinity Showdown Dashboard",
     description: "A registration and tournament dashboard for the Trinity Showdown e-sports event organized by the Rotaract Club of University of Moratuwa, featuring a live countdown, game categories, and dynamic team listings.",
