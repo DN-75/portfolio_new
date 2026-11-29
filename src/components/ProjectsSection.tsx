@@ -53,6 +53,48 @@ const projects: ProjectData[] = [
       "A major engineering challenge was ensuring data consistency and safe concurrency across registration, PDF uploads, and multi-stage judging without sacrificing simplicity. Enforcing database-wide uniqueness during simultaneous team edits, streaming large PDF uploads with progress tracking and post-upload deadline re-checks to Google Drive, and guarding shortlist and finalist publishing inside atomic transactions with single-send email tracking prevented duplicate notifications, version collisions, and accidental mid-round changes."
   },
   {
+    id: 10,
+    title: "Tarragon Leisure",
+    description:
+      "A tour operator website for international travellers that pairs Sri Lanka tour, destination and transfer pages with search-focused content, AI-readable business data and direct WhatsApp and email enquiries.",
+    longDescription:
+      "Tarragon Leisure is a Sri Lanka tour operator whose website needs to turn international travellers into enquiries. The new site replaces an older WordPress install that struggled to compete in search and lacked structured tour and destination pages. It presents 6 tours, 12 destinations, fixed-price transfers and 17 blog posts that lead readers towards enquiring.\n\nTogether with one other team member, I built it using Next.js, React, TypeScript and Tailwind CSS, with statically generated pages and Motion animations. We shared the SEO and marketing work: UK-market keyword research, structured data, redirects from the old WordPress addresses, MDX blog content, AI-readable resources and PostHog conversion tracking. Contact form enquiries are emailed through Resend.",
+    image: "/projects/tarragon-home-hero.png",
+    imagePosition: "left",
+    images: [
+      "/projects/tarragon-home-hero.png",
+      "/projects/tarragon-home-experiences.png",
+      "/projects/tarragon-home-tours.png",
+      "/projects/tarragon-transfers.png"
+    ],
+    tags: [
+      "Next.js",
+      "SEO",
+      "GEO",
+      "Content Marketing",
+      "TypeScript",
+      "PostHog",
+      "React",
+      "Tailwind CSS",
+      "Motion",
+      "MDX",
+      "JSON-LD",
+      "Resend",
+      "Vercel"
+    ],
+    demoUrl: "https://www.tarragonleisure.com",
+    features: [
+      "Technical SEO with JSON-LD structured data, canonical and social metadata, a dynamic sitemap and 16 permanent redirects from old WordPress addresses",
+      "Content strategy backed by UK-market keyword research, with 17 blog posts that link readers to related tours and WhatsApp enquiries",
+      "AI search optimisation with machine-readable business, service and FAQ data intended for assistants such as ChatGPT, Perplexity and Gemini",
+      "Conversion paths through a floating WhatsApp button, blog call-to-action banners, a timed transfer pricing popup and an emailed contact form",
+      "PostHog tracking for pageviews and seven conversion events, alongside Vercel Analytics and Speed Insights for performance monitoring",
+      "Detailed tour, destination and fixed-price transfer pages with day-by-day itineraries, photo galleries and scroll-driven Motion animations"
+    ],
+    challenges:
+      "The main difficulty was keeping business details consistent across web pages, search-engine structured data and the files read by AI assistants. We drew the homepage questions, structured data and AI-readable endpoints from one shared data source. This avoids maintaining the same facts by hand in several places and keeps those outputs from drifting apart."
+  },
+  {
     id: 5,
     title: "MoraSpirit Certificate & Verification System",
     description:
