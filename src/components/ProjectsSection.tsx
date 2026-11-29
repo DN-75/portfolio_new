@@ -164,6 +164,47 @@ const projects: ProjectData[] = [
       "Supporting live workshop attacks from 20+ participants simultaneously required bypassing both cloud bot-filtering and tool-level HTTP quirks. Hosting on AWS EC2 behind Nginx avoided automatic cloud throttling, while returning structured HTTP 200 failure responses instead of HTTP 401 prevented THC-Hydra from misidentifying form authentication as Basic Auth and aborting mid-attack—verified beforehand using a custom k6 load test under p95 latency and error-rate budgets."
   },
   {
+    id: 9,
+    title: "Kandypack Rail & Road Logistics",
+    description:
+      "A database-driven rail-and-road supply chain distribution platform built by a 5-member team, featuring automated train capacity allocation, fleet rostering, role-based access control, and management reporting.",
+    longDescription:
+      "Kandypack is a full-lifecycle rail-and-road supply chain distribution platform built as a 5-member Database Systems group project at the University of Moratuwa for a mid-sized FMCG scenario connecting six cities. Replacing manual spreadsheet workflows, it handles 7-day advance order placement, train cargo booking with multi-trip overflow splitting, station store receiving, last-mile truck and crew scheduling, and management reporting with CSV/PDF exports.\n\nWithin the team, I built the application foundation and core order workflow—including staff authentication, 5-role access control, MySQL integration on Aiven, and the transactional train-capacity booking procedure—alongside leading pull request reviews for functional correctness. I also containerized the Next.js app with Docker, deployed it to AWS EC2 behind Caddy with automatic HTTPS, and set up the GitHub Actions CI/CD pipeline pushing to GHCR with automated SSH rollbacks on failed health checks.",
+    image: "/projects/kandypack-login.png",
+    imagePosition: "top",
+    images: [
+      "/projects/kandypack-login.png",
+      "/projects/kandypack-orders.png",
+      "/projects/kandypack-train-schedule.png",
+      "/projects/kandypack-users.png"
+    ],
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "MySQL",
+      "Aiven",
+      "Upstash Redis",
+      "Docker",
+      "Tailwind CSS",
+      "Vitest",
+      "jsPDF",
+      "AWS EC2",
+      "Caddy",
+      "GitHub Actions",
+      "GHCR"
+    ],
+    githubUrl: "https://github.com/DB-Group-17/Kandypack-Web.git",
+    features: [
+      "5-role access control and store-scoped workflows spanning Order Entry Clerks, Logistics Managers, Store Managers, Fleet Supervisors, and System Administrators",
+      "Database-enforced train capacity booking with automatic multi-trip overflow splitting, 7-day advance lead-time rules, and order status tracking",
+      "Last-mile truck and crew scheduling with live conflict checks, consecutive-trip rules, and weekly working-hour caps for drivers and assistants",
+      "Six SQL-view management reports cached with Upstash Redis, complete with on-demand CSV and jsPDF exports",
+      "Trigger-driven audit trail, Vitest test suite against real MySQL, and containerized AWS EC2 deployment with Caddy HTTPS and GHCR CI/CD rollbacks"
+    ],
+    challenges:
+      "Enforcing strict logistics invariants in MySQL stored procedures and triggers alongside connection pooling required careful transaction design. Avoiding implicit commits inside multi-trip capacity loops, locking parent fleet and crew records in a fixed order to prevent deadlocks, resetting pooled session context cleanly, and separating Docker build-time dependencies from runtime secrets kept concurrent bookings, audit logs, and automated deployments reliable."
+  },
+  {
     id: 2,
     title: "Trinity Showdown Dashboard",
     description: "A registration and tournament dashboard for the Trinity Showdown e-sports event organized by the Rotaract Club of University of Moratuwa, featuring a live countdown, game categories, and dynamic team listings.",
